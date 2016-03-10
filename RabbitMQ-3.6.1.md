@@ -10,13 +10,9 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 ##### Step 1: Install the Dependencies
 Required build/runtime dependencies:
 
-* RHEL7.1/RHEL6.6
+* Install Erlang
 	
-	Erlang > R13, See this article for complete build/install instructions: [Building Erlang on RHEL7/RHEL6](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-RHEL7)
-
-* SLES12/SLES11
-	
-	Erlang > R13, See this article for complete build/install instructions: [Building Erlang on SLES12/SLES11] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12)
+	Erlang > R13, See this article for complete build/install instructions: [Building Erlang on RHEL7/RHEL6/SLES11/SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang)
 
    
 * RHEL7.1/RHEL6.6
@@ -29,7 +25,7 @@ Required build/runtime dependencies:
 			
 * SLES11 
 
-			sudo zypper install -y zip unzip libxslt xmlto patch subversion procps ant ant-junit java-1_7_0-ibm java-1_7_0-ibm-devel python-devel python-xml  git-core
+			sudo zypper install -y zip unzip libxslt xmlto patch subversion procps ant ant-junit java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x python-devel python-xml  git-core
 			
 	**Note:-** Check the installed version of sed. If the sed version is lesser than 4.2.2 then use below steps to build and install sed 4.2.2 from source:-
 	
@@ -64,7 +60,7 @@ Required build/runtime dependencies:
 
 			cd /<source_root>/
 			wget https://www.rabbitmq.com/releases/rabbitmq-server/v3.6.1/rabbitmq-server-3.6.1.tar.xz 
-			tar -xvzf rabbitmq-server-3.6.1.tar.xz
+			tar xf rabbitmq-server-3.6.1.tar.xz
 			cd /<source_root>/rabbitmq-server-3.6.1
 			
 * The all target in the Makefile will build and test the server. A non-zero make return value indicates a failure. Unit test results will be output to the console.	
@@ -96,7 +92,7 @@ Required build/runtime dependencies:
 			
 			cd /<source_root>/rabbitmq-public-umbrella/deps
 			wget https://www.rabbitmq.com/releases/rabbitmq-server/v3.6.1/rabbitmq-server-3.6.1.tar.xz 
-			tar -xvzf rabbitmq-server-3.6.1.tar.xz
+			tar xf rabbitmq-server-3.6.1.tar.xz
 			
 * Build RabbitMQ server
 			
@@ -124,7 +120,7 @@ Required build/runtime dependencies:
 			
 			tar -xvzf rabbitmq-java-client-3.6.1.tar.gz 
 			mv rabbitmq-java-client-3.6.1 rabbitmq_java_client 
-			tar -xvzf amqp_client-3.6.1-src.tar.xz 
+			tar xf amqp_client-3.6.1-src.tar.xz 
 			mv amqp_client-3.6.1-src amqp_client
 			
 * Run the test suite
