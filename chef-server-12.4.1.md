@@ -127,7 +127,24 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     bundle install --binstubs
     git config --global user.email "you@example.com"
     ```
-    _**Note:** Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**_
+    _**Note:** 
+    1. If you get the following error "An error occurred while installing dep-selector-libgecode (1.0.2), and Bundler cannot continue.
+Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
+    Install gecode with steps mentioned below
+
+    Manually installing gecode (for RHEL7 only):
+    ```shell
+    wget http://www.gecode.org/download/gecode-3.7.3.tar.gz /
+    tar -xvf gecode-3.7.3.tar.gz
+    cd gecode-3.7.3
+    ./configure && make && make install
+    USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
+    ```
+
+    2. Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**_
+    
+
+   
 7. Update a number of different files
 
     1. Update omnibus.rb
@@ -325,8 +342,8 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
             env = with_standard_compiler_flags(with_embedded_path)
             
             make "distclean", env: env
-            command "cat relx.config | grep -v hipe > relx.config.mod", env: env
-            command "mv -f relx.config.mod relx.config", env: env
+            command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
+            command "mv -f rebar.config.mod rebar.config", env: env
             make "rel", env: env
         ```
         _**Note:** We don't directly edit the `relx.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
