@@ -130,9 +130,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     _**Note:** 
     i. If you get the following error "An error occurred while installing dep-selector-libgecode (1.0.2), and Bundler cannot continue.
 Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
-    Install gecode with steps mentioned below
-
-    Manually installing gecode (for RHEL7 only):
+    Manually install gecode (for RHEL7 only):
     ```shell
     wget http://www.gecode.org/download/gecode-3.7.3.tar.gz /
     tar -xvf gecode-3.7.3.tar.gz
@@ -140,7 +138,6 @@ Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before b
     ./configure && make && make install
     USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
     ```
-
     ii. Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**._
     
 
