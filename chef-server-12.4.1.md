@@ -333,7 +333,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         cd $SRCRT/chef-server/omnibus/
         vi config/software/opscode-chef-mover.rb
         ```
-        HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `relx.config`
+        HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `rebar.config`
         ```ruby
         build do
             env = with_standard_compiler_flags(with_embedded_path)
@@ -343,7 +343,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
             command "mv -f rebar.config.mod rebar.config", env: env
             make "rel", env: env
         ```
-        _**Note:** We don't directly edit the `relx.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
+        _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
     11. Update opscode-solr4.rb
     
         ```shell
@@ -576,6 +576,24 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
 
+    19. Add chef_objects to the applications in oc_chef_authz.app.src.
+        
+        To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
+		```
+		cd $SRCRT/chef-server/
+		vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
+		```
+		
+		Add chef_objects to the applications as mentioned below:
+		```
+		{applications, [kernel,
+				  stdlib,
+				  stats_hero,
+				  chef_objects,
+				  sqerl]},
+		{mod, {oc_chef_authz_app, []}}
+        ```
+     
 8. Install or stub fakeroot and build Chef Server Omnibus
 
     You may already have fakeroot available on your system, but if not (and as we are building as root) you can use the following to temporarily stub fakeroot:
