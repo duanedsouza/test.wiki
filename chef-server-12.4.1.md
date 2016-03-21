@@ -44,7 +44,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
 
 3. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
-    **WARNING:** Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build
+    **WARNING**: **Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build .**
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
@@ -105,7 +105,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     cd omnibus
     vi Gemfile
     ```
-    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier
+    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier .Point the  omnibus-software to the 'opscode/omnibus-software''
     ```ruby
     gem 'omnibus', path: '/<source_root>/omnibus'
     gem 'omnibus-software', github: 'opscode/omnibus-software'
