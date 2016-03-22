@@ -162,6 +162,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     ```
     _**Note:**_
     _i) Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**._
+
     _ii) If you get the following error "An error occurred while installing dep-selector-libgecode (1.0.2), and Bundler cannot continue.
     Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
     Follow the steps mentioned below:_
@@ -174,7 +175,14 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     ./configure && make && make install
     USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
     ```
-   
+
+    _iii) If you get the following error "An error occurred while installing rack (1.6.4), and Bundler cannot continue.
+    Make sure that `gem install rack -v '1.6.4'` succeeds before bundling."._
+
+    Install the gem manually as mentioned below (for SLES11 only):
+    ```shell
+    gem install rack
+    ```
 9. Update a number of different files
 
     1. Update omnibus.rb
