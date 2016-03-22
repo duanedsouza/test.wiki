@@ -626,7 +626,10 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     echo '"$@"' > /usr/bin/fakeroot
     chmod +x /usr/bin/fakeroot
     ```
-    _**Note:** Don't forget to remove the fakeroot script after the build has completed_
+    _**Note:**_ 
+    _i) Don't forget to remove the fakeroot script after the build has completed_
+
+    _ii)Remove gccgo path from the PATH variable only for SLES11 and RHEL6 before starting the build as it causes problems while building ncurses module._
     ```shell
     cd $SRCRT/chef-server/omnibus/
     bin/omnibus build chef-server
