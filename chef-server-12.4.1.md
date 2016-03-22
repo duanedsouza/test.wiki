@@ -606,7 +606,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
         To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
 		```
 		cd $SRCRT/chef-server/
-		vi ../src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
+		vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
 		```
 		
 		Add chef_objects to the applications as mentioned below:
