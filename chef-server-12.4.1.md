@@ -28,7 +28,40 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     You may already have some of these packages installed - install any that are missing if needed.  
     _**Note:** The `tcl-devel`, `tk-devel` and `gdbm-devel` packages should NOT be installed (otherwise the Ruby build process will incorporate them and Chef Server Omnibus may fail with a healthcheck dependency error later)_
 
-2. Correct the gcc linking for SLES 11 **only**
+2. Install other build dependency(Only for RHEL6): **git >= 1.8.5**  
+_Git version 1.8.5 or later is required to build this version of Chef-Server. Update git version >= 1.8.5 by building it from source._
+
+  1. _[Optional]_ Check the version of any existing git executable.
+    ```
+  which git
+  $(which git) --version
+```   
+_**Note:** If above command gives git version lesser than 1.8.5, then follow below steps_  
+
+  2. Install build dependencies for git
+    ```
+  sudo yum install -y asciidoc-8.6.8-5.el7.noarch openssl-devel curl-devel expat-devel perl-ExtUtils-MakeMaker gettext-devel tar
+```  
+
+  3. Download the git source code
+    ```
+  cd /<source_root>/
+  git clone https://github.com/git/git.git
+  cd /<source_root>/git/
+  git checkout v1.8.5
+```
+
+  4. Build and Install git
+    ```
+  make prefix=<build-location> && sudo make prefix=<build-location> install 
+```
+
+  5. Export git binary path to PATH environment variable
+    ```
+	export PATH=<build-location>/bin:$PATH  
+    ```
+	
+3. Correct the gcc linking for SLES 11 **only**
 
     ```shell
     ln -s /usr/bin/cpp-4.7 /usr/bin/cpp
@@ -42,16 +75,16 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables._
 
-3. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
+4. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
-    **WARNING**: **Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build .**
+    **WARNING:** **Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build.**
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
     _**Note:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
     
     Once you have completed the Ruby installation continue to follow the process below
-4. Correct the gem environment and install bundler
+5. Correct the gem environment and install bundler
 
     ```shell
     export GEM_HOME=<USER_HOME_DIR>/.gem/ruby
@@ -60,7 +93,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under._  
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
-5. Setup `<source_root>` and `$SRCRT`
+6. Setup `<source_root>` and `$SRCRT`
 
     ```shell
     mkdir /<source_root>/
@@ -68,7 +101,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     export SRCRT=`pwd`
     ```
     _**Note:** You can use an existing directory for `<source_root>` but this might make clean-up a little more awkward afterwards_
-6. Download the build process code
+7. Download the build process code
 
     ```shell
     cd $SRCRT
@@ -97,7 +130,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     _**Note:** `'suse'` was added and pointing to RPM to support SLES platforms_  
     This is because the omnibus gem doesn't support / recognise `'suse'` as a platform and so drops into a `makeself` package.
-6. Checkout the required version of Chef Server and download the Ruby Gem requirements
+8. Checkout the required version of Chef Server and download the Ruby Gem requirements
 
     ```shell
     cd $SRCRT/chef-server/
@@ -105,7 +138,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     cd omnibus
     vi Gemfile
     ```
-    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier .Point the  omnibus-software to the 'opscode/omnibus-software''
+    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier. Point the  omnibus-software to the 'opscode/omnibus-software''
     ```ruby
     gem 'omnibus', path: '/<source_root>/omnibus'
     gem 'omnibus-software', github: 'opscode/omnibus-software'
@@ -142,7 +175,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
     ```
    
-7. Update a number of different files
+9. Update a number of different files
 
     1. Update omnibus.rb
     
@@ -335,15 +368,19 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `rebar.config`
         ```ruby
-        build do
-            env = with_standard_compiler_flags(with_embedded_path)
-            
-            make "distclean", env: env
-            command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
-            command "mv -f rebar.config.mod rebar.config", env: env
-            make "rel", env: env
+		
+			  env['USE_SYSTEM_GECODE'] = "1"
+			  env['REL_VERSION'] = "#{project.build_version}"
+			  env['REBAR_PROFILE'] = profile_name
+			  
+			  command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
+			  command "mv -f rebar.config.mod rebar.config", env: env
+			  
+			  make "omnibus", env: env
+
+			  sync "#{project_dir}/_build/#{profile_name}/rel/mover/", "#{install_dir}/embedded/service/opscode-chef-mover/"
         ```
-        _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
+        _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above the make statement_
     11. Update opscode-solr4.rb
     
         ```shell
@@ -356,21 +393,8 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         node.default['private_chef']['opscode-solr4']['command'] << " -Xverbosegclog:#{File.join(solr_log_dir, "gclog.log")} -verbose:gc -XX:+PrintHeapAtGC -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCApplicationConcurrentTime -XX:+PrintTenuringDistribution"
         ```
         _**Note:** All we have done is replaced `-Xloggc` with `-Xverbosegclog`_
-    12. Update old_postgres_cleanup.rb
-    
-        ```shell
-        cd $SRCRT/chef-server/omnibus/
-        vi files/private-chef-cookbooks/private-chef/recipes/old_postgres_cleanup.rb
-        ```
-        `postgres` has changed name between chef versions to `postgresql`, however the cleanup script doesn't correctly handle a new installation situation so we add a simple check to prevent errors during installation
-        ```ruby
-        runit_service "postgres" do
-            action [:stop, :disable]
-            not_if { not File.exist?('/opt/opscode/service/postgres') }
-        end
-        ```
-        _**Note:** The issue is only when attempting to stop a non-existant `postgres` service, so we only protect that `runit_service` call_
-    13. Update ncurses.rb
+
+    12. Update ncurses.rb
     
         ```shell
         cd $SRCRT/chef-server/omnibus/
@@ -448,7 +472,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
             FAILED BECAUSE: Unsafe dependency
         ```
         For each unique entry you need to add a line to the whitelist that matches the library that is missing, in the above example the line would be `/libXss\.so/,`, it must have a `/` at the beginning and end of the text and any `.` must be escaped `\.` - essentially it is a regex that matches against the the line `libXss.so.1` in order to continue the build.
-    15. Remove VERISIGN certificates
+    14. Remove VERISIGN certificates
     
         ```shell
         cd $SRCRT/chef-server/omnibus/
@@ -478,7 +502,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         #-----BEGIN CERTIFICATE-----
         ```
         _**Note:** These VERISIGN certificates are only added back in to access S3 cached items, which we can't use anyway (they were removed from the certificate package for security reasons)_
-    16. Update chef.rb to handle net-ssh version conflict
+    15. Update chef.rb to handle net-ssh version conflict
     
         Similarly to the Ohai issue seen earlier we have to ensure the correct version of the gem is loaded, this is complicated by what appears to be an odd bug in bundler than prevents it resolving it automatically.
         ```shell
@@ -497,7 +521,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         #bundle "install --without #{excluded_groups.join(' ')}", env: env
         ```
         _**Note:** Four (yes, really) additional `command...` lines are necessary as otherwise bundler does not handle the `~> 2.6` requirement before the conflicting requirement otherwise (this appears to be an issue in bundler dependency resolution order)_
-    17. Update libffi.rb (SLES 64bit **only**)
+    16. Update libffi.rb (SLES 64bit **only**)
 
         ```shell
         cd $SRCRT/chef-server/omnibus/
@@ -514,7 +538,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         cp ../../omnibus-software/config/software/liblzma.rb config/software/.
         ```
         There is no need to modify the contents of the liblzma.rb file, this is to update the gem version used by the build process.
-    17. Update oc_erchef rebar dependencies
+    18. Update oc_erchef rebar dependencies
 
         A recent change to the erlang rebar dependencies has left them in an inconsistent state, and try to specify packages which are not available. Fix this by stepping back to earlier versions and specifying exact tags instead of master branch. There are three files to modify:
 
@@ -537,6 +561,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         Update erlware_commons to be a tag, not master branch, and also add an explicit dependency for cf tag:
         ```ruby
+
         {erlware_commons, "",
          {git, "https://github.com/erlware/erlware_commons", {tag, "v0.16.1"}}},
         {cf, ".*",
@@ -544,20 +569,20 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         _**Note:** Again we changed `branch` to be `tag` and `master` to be `v0.16.1` but we also added the `{cf,...` lines_
         ```shell
-        vi ../src/oc_erchef/rebar.config.lock
+        vi ../src/oc_erchef/rebar.lock
         ```
-        Update corresponding explicit git SHA-1 ids for erlware_commons and add in entries for cf, as this will in fact be used and 'override' the previous tags:
         ```ruby
-        {erlware_commons,".*",
-                        {git,"https://github.com/erlware/erlware_commons.git",
-                             "95a8e3c32d107e6d8909fae4689b11fb1cd20857"}},
-        {cf,".*",
-                        {git,"https://github.com/project-fifo/cf",
-                             "16dcc2b2a0817b006df4fb90f6f0fbe973f90a51"}},
+		
+			 {<<"cf">>,
+			  {git,"https://github.com/project-fifo/cf",
+					{ref,"16dcc2b2a0817b006df4fb90f6f0fbe973f90a51"}},
+			  0},
+  
         ```
-        _**Note:** Update the SHA-1 id for the `erlware_commons` entry and then add the `cf` 3 lines just after._
+        _**Note:** Add the `cf` 4 lines just after bcrypt._
 
-    18. Update openssl.rb (SLES 11 **only**)
+
+    19. Update openssl.rb (SLES 11 **only**)
     
         SLES 11 has openssl 0.9.8 available by default and recent changes (relating to security standards) have caused www.openssl.org to modify their ssl handling, this means that openssl 0.9.8 cannot easily be used to connect to openssl.org, we fix this by using the `http` url rather than the `https` - this isn't a problem for the build process as we have previously supplied the MD5 hash to prevent corruption / security issues when downloading.
         ```shell
@@ -576,12 +601,12 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
 
-    19. Add chef_objects to the applications in oc_chef_authz.app.src.
+    20. Add chef_objects to the applications in oc_chef_authz.app.src.
         
         To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
 		```
 		cd $SRCRT/chef-server/
-		vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
+		vi ../src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
 		```
 		
 		Add chef_objects to the applications as mentioned below:
@@ -594,7 +619,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
 		{mod, {oc_chef_authz_app, []}}
         ```
      
-8. Install or stub fakeroot and build Chef Server Omnibus
+10. Install or stub fakeroot and build Chef Server Omnibus
 
     You may already have fakeroot available on your system, but if not (and as we are building as root) you can use the following to temporarily stub fakeroot:
     ```shell
@@ -621,7 +646,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     rm -rf /var/cache/omnibus/cache/git_cache/
     ```
     Which will cause the build process to rebuild everything even if nothing has changed.
-9. **Optionally** Install and test the resulting RPM
+11. **Optionally** Install and test the resulting RPM
 
     First you will need to move the RPM to the destination machine - if you intend to install the RPM on the machine that also built it, please be aware that part of the build tree sits in the same location that it will install to and the results will be unpredictable
     ```shell
