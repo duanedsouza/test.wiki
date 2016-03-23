@@ -648,7 +648,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
 c_src/double-conversion/utils.h: In function 'void double_conversion::CutToMaxSignificantDigits(double_conversion::Vector<const char>, int, char*, int*)':
 c_src/double-conversion/utils.h:195: error: assuming signed overflow does not occur when assuming that (X - c) >= X is always false"_
 
-    Add the following statement to the config files of the failed modules(for e.g. oc_erchef, opscode_chef-mover etc.) and rebuild chef-server:
+    Add the following statement to the config files of the failed modules(for e.g. oc_erchef, opscode_chef-mover etc.) and and start the build process again and it should build the second time.
     ```shell
     cd $SRCRT/chef-server/omnibus/config/software
     vi oc_erchef.rb
