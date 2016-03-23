@@ -56,7 +56,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     export PATH=$GEM_HOME/bin:$PATH
     gem install bundler
     ```
-    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under and avoid `/root` directory as a home directory of the user._  
+    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under._  
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 5. Setup `<source_root>` and `$SRCRT`
 
@@ -126,8 +126,6 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     git config --global user.email "you@example.com"
     ```
     _**Note:** Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**_
-
-    _**WARNING:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
 
 7. Update a number of different files
 
@@ -570,10 +568,13 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     chmod +x /usr/bin/fakeroot
     ```
     _**Note:** Don't forget to remove the fakeroot script after the build has completed_
+	
+    _**Note:** Don't forget to remove `/opt/gccgo/bin` from the `PATH` environment variable for **RHEL6** and **SLES11** which was set during Ruby installtion. **GCC 6.0.0** version causes some compilation error for ncurses module._	
     ```shell
     cd $SRCRT/chef-server/omnibus/
     bin/omnibus build chef-server
     ```
+	
     _**Note:** Occasionally during the download phase there will be errors similar to `...net_fetcher.rb:180:in 'each': comparison of NilClass with 861 failed (ArgumentError)...`, if you see these, start the build process again and it should download the second time._  
     
     Once this completes your built RPM will be in the `pkg` subdirectory.  
@@ -604,5 +605,6 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     rpm -qa | grep chef
     rpm -e <chef_rpm_name>
     ```
-    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.1.2 on RHEL 7.1_6.6 or SLES 12_11.md
+    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behind.
+
 
