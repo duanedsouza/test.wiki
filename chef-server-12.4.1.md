@@ -637,11 +637,25 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     _**Note:**_ 
     _i) Don't forget to remove the fakeroot script after the build has completed_
 
-    _ii)Remove gccgo path from the PATH variable only for SLES11 and RHEL6 before starting the build as it causes problems while building ncurses module._
+    _ii) Remove gccgo path from the PATH variable only for SLES11 and RHEL6 before starting the build as it causes problems while building ncurses module._
     ```shell
     cd $SRCRT/chef-server/omnibus/
     bin/omnibus build chef-server
     ```
+    _iii) If you get the following error "===> cc1plus: warnings being treated as errors
+c_src/double-conversion/utils.h: In function 'void double_conversion::CutToMaxSignificantDigits(double_conversion::Vector<const char>, int, char*, int*)':
+c_src/double-conversion/utils.h:195: error: assuming signed overflow does not occur when assuming that (X - c) >= X is always false"_
+
+    Add the following statement to the config files of the failed modules(for e.g. oc_erchef, opscode_chef-mover etc.) :
+    ```shell
+    cd $SRCRT/chef-server/omnibus/config/software
+    vi oc_erchef.rb
+    ```
+    Add the below line to the file.
+    ```shell
+    env['CPPFLAGS'] << " -fno-strict-overflow "
+    ```
+ 
     _**Note:** Occasionally during the download phase there will be errors similar to `...net_fetcher.rb:180:in 'each': comparison of NilClass with 861 failed (ArgumentError)...`, if you see these, start the build process again and it should download the second time._  
     
     Once this completes your built RPM will be in the `pkg` subdirectory.  
