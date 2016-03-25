@@ -28,15 +28,15 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     You may already have some of these packages installed - install any that are missing if needed.  
     _**Note:** The `tcl-devel`, `tk-devel` and `gdbm-devel` packages should NOT be installed (otherwise the Ruby build process will incorporate them and Chef Server Omnibus may fail with a healthcheck dependency error later)_
 
-2. Install other build dependency(Only for RHEL6): **git >= 1.8.5**  
-_Git version 1.8.5 or later is required to build this version of Chef-Server. Update git version >= 1.8.5 by building it from source._
+2. Install other build dependency(Only for RHEL6): **git >= 1.8.3**  
+_Git version 1.8.3 or later is required to build this version of Chef-Server. Update git version >= 1.8.3 by building it from source._
 
   1. _[Optional]_ Check the version of any existing git executable.
     ```
   which git
   $(which git) --version
 ```   
-_**Note:** If above command gives git version lesser than 1.8.5, then follow below steps_  
+_**Note:** If above command gives git version lesser than 1.8.3, then follow below steps_  
 
   2. Install build dependencies for git
     ```
