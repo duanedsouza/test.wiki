@@ -23,6 +23,11 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```shell
     sudo zypper install -y git java-1_7_1-ibm-devel
     ```
+    On Ubuntu systems
+    ```shell
+    sudo apt-get update
+    sudo apt-get install git openjdk-8-jdk
+    ```
   Some of these packages may have been installed already - just install any that are missing.
   
 2. Download the source tree and checkout the required version
