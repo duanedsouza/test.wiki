@@ -36,11 +36,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 4. Install the mongo gem (and dependent bson gem)
 	
-	For the `1.12` version install just the mongo gem below:
-    ```shell
-    gem install mongo -v '1.12'
-    ```
-	And for the `2.2.4` version of the mongo gem you need to specify an additional gem (this is because the bson gem appears to change relatively quickly and so the instructions to disable native support can get outdated):
+	For the `2.2.4` version of the mongo gem you need to specify an additional gem (this is because the bson gem appears to change relatively quickly and so the instructions to disable native support can get outdated):
     ```shell
     gem install mongo -v '2.2.4'
     ```
@@ -71,57 +67,6 @@ The example code section given below is used to perform a basic test to ensure t
 	
 	_**Remember**_, if you are connecting to a remote server then you need to substitute the **`localhost`** with the hostname or IP address of the MongoDB server.
 	
-	As the Mongo Ruby Driver changed syntax between versions `1.x` a`2.x` the validation code has to be different.  
-   
-   **Mongo Ruby Driver 1.12**  
-   
-   ```shell
-    require 'mongo'
-    include Mongo
-
-    server="localhost"
-    test_db='ibm_test_db'
-    collection='mongodb_ruby_driver_1_x'
-
-    db = MongoClient.new(server, "27017").db(test_db)
-
-    db.drop_collection(collection)
-
-    coll = db.create_collection(collection, :capped => true, :size => 1024, :max => 12)
-
-    header = {"company" => "IBM", "project" => "MongoDB Driver", "language" => "ruby", "version" => "1.12"}
-    coll.insert(header)
-
-    3.times { |i| coll.insert('line' => i+1) }
-
-    coll.find().each { |line| p line }
-    ```
-    Execute the test program by (note; GEM_HOME may already have been set from following instructions above):
-    ```shell
-    export GEM_HOME=~/.gem/ruby
-    ruby test.rb
-    ```
-
-    Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
-    ```shell
-          ** Notice: The native BSON extension was not loaded. **
-
-      For optimal performance, use of the BSON extension is recommended.
-
-      To enable the extension make sure ENV['BSON_EXT_DISABLED'] is not set
-      and run the following command:
-
-        gem install bson_ext
-
-      If you continue to receive this message after installing, make sure that
-      the bson_ext gem is in your load path.
-    {"_id"=>BSON::ObjectId('5603b52a2d24070006000001'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"ruby", "version"=>"1.12"}
-    {"_id"=>BSON::ObjectId('5603b52a2d24070006000002'), "line"=>1}
-    {"_id"=>BSON::ObjectId('5603b52a2d24070006000003'), "line"=>2}
-    {"_id"=>BSON::ObjectId('5603b52a2d24070006000004'), "line"=>3}
-    ```
-    _**Note:** `Notice: The native BSON extension was not loaded` is expected as the `bson_ext` native port does not support Linux on z Systems_ for this version of the driver.
-
    **Mongo Ruby Driver 2.2.4**  
    
    ```shell
