@@ -24,7 +24,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     On Ubuntu systems
     ```shell
-    sudo apt-get install git wget unzip openjdk-7-jdk
+    sudo apt-get install git wget unzip openjdk-8-jdk
     ```
     You may already have some of these packages installed - just install any that are missing.  
 
