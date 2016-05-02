@@ -48,15 +48,6 @@ cd activemq
 mvn clean install -Dmaven.test.skip=true
 ```
 
-### Step 3: Build and install Apache ActiveMQ 5.13.3
-
-```
-cd /<source_root>/
-git clone -b activemq-5.13.3 https://github.com/apache/activemq.git
-cd activemq
-mvn clean install -Dmaven.test.skip=true
-```
-
 ### Step 4: Retrieve Apache ActiveMQ from repository
 Maven install from Step 3 created a tar file in a local repository which is set to ˜/.m2 by default.
 ```
