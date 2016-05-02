@@ -33,7 +33,7 @@ sudo zypper install git java-1.7.0-openjdk tar
 ```
 cd /<source_root>/
 export WORK_DIR=`pwd`
-export JAVA_HOME=/usr/lib64/jvm/java
+export JAVA_HOME=/usr/lib/jvm/java
 export M2_HOME=/<Your Maven location>/
 export MAVEN_OPTS="-Xms512m -Xmx1024m"
 export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
