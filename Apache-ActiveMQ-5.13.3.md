@@ -10,3 +10,19 @@ _**General Notes:**_
 _i) When following the steps below please use a standard permission user unless otherwise specified._
 
 _ii) A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+
+## Building and Installing Apache ActiveMQ
+
+### Step 1: Install the Dependencies
+
+For RHEL 7.1
+
+```
+sudo yum install git java-1.7.0-openjdk-devel.s390x tar
+```
+
+For SLES 12
+
+```
+sudo zypper install git java-1.7.0-openjdk tar
+```
