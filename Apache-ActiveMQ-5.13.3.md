@@ -1,4 +1,4 @@
-**Apache ActiveMQ** is an open source message broker written in Java together with a full Java Message Service (JMS) client. The stable release of ActiveMQ 5.13.1 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1 and SLES 12.
+[Apache ActiveMQ](http://activemq.apache.org/) is an open source message broker written in Java together with a full Java Message Service (JMS) client. The stable release of ActiveMQ 5.13.1 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1 and SLES 12.
 
 ###Prerequisites: ###
 *    Maven v3.0.0 or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
