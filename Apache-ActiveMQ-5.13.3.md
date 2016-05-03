@@ -52,7 +52,7 @@ mvn clean install -Dmaven.test.skip=true
 Maven install from Step 3 created a tar file in a local repository which is set to ˜/.m2 by default.
 ```
 cd /<source_root>/
-tar -xzf ˜/.m2/repository/org/apache/activemq/apache-activemq/5.13.3/apache-activemq-5.13.3-bin.tar.gz
+tar -xzf ~/.m2/repository/org/apache/activemq/apache-activemq/5.13.1/apache-activemq-5.13.1-bin.tar.gz
 ```
 The binary activemq will be available at /<source_root>/apache-activemq-5.13.3/bin
 
@@ -68,7 +68,7 @@ mvn -Dactivemq.tests=smoke test
   cd /<source_root>/apache-activemq-5.13.3/bin
   ./activemq start
 ```
-  2. The log file at /<source_root>/data/activemq.log should have a line like below, confirming ApacheMQ has started successfully
+  2. The log file at /<source_root>/apache-activemq-5.13.1/data/activemq.log should have a line like below, confirming ApacheMQ has started successfully
 ```
   2016-03-09 14:54:14,859 | INFO  | Apache ActiveMQ 5.13.3 (localhost, ID:xxxxxxxx-46646-1457553254202-0:1) started | org.apache.activemq.broker.BrokerService | main
 ```
