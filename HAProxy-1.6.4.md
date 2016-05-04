@@ -20,6 +20,12 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
      ```
     sudo zypper install  wget tar make  gcc
      ```
+	 
+	 (Ubuntu 16.04)
+     ```
+	 sudo apt-get update
+     sudo apt-get install  wget tar make  gcc
+     ```
 2.  Download and unpack the required HAProxy source package
 
         cd /<source_root>/
