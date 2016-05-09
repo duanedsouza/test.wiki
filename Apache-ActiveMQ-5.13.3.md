@@ -38,7 +38,7 @@ export M2_HOME=/<Your Maven location>/
 export MAVEN_OPTS="-Xms512m -Xmx1024m"
 export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
 ```
-_**Note:**_ For RHEL systems java could be located in /usr/lib/jvm/java and not /usr/lib64/jvm/java. JAVA_HOME would be needed to be set accordingly.
+_**Note:**_ For RHEL systems java could be located in /usr/lib/jvm/java and not /usr/lib64/jvm/java. JAVA_HOME would need to be set accordingly.
 
 ### Step 3: Build and install Apache ActiveMQ 5.13.3
 
