@@ -28,7 +28,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	Ubuntu 16.04:
     ```
 		sudo apt-get update
-        sudo zypper install -y git golang 
+		sudo apt-get install -y git golang 
     ```
 	
 2. Export go path
@@ -63,7 +63,8 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
     ```  
          cd $GOPATH/src/github.com/google/cadvisor
     ```
-8. Add the following code to file `$GOPATH/src/github.com/google/cadvisorGodeps/_workspace/src/github.com/klauspost/crc32/crc32.go`  
+8. Edit `$GOPATH/src/github.com/google/cadvisor/Godeps/_workspace/src/github.com/klauspost/crc32/crc32.go` to add the following code to end of the file
+ 
 	```
 		func updateCastagnoli(crc uint32, p []byte) uint32 {
 				return update(crc, castagnoliTable, p)
