@@ -55,7 +55,7 @@ Maven install from Step 3 created a tar file in a local repository which is set 
 cd /<source_root>/
 tar -xzf ~/.m2/repository/org/apache/activemq/apache-activemq/5.13.3/apache-activemq-5.13.3-bin.tar.gz
 ```
-The binary activemq will be available at /<source_root>/apache-activemq-5.13.3/bin
+The binary activemq will be available at `/<source_root>/apache-activemq-5.13.3/bin`
 
 ### Step 5: Smoke Test (Optional)
 ```
@@ -64,20 +64,26 @@ mvn -Dactivemq.tests=smoke test
 ```
 
 ### Step 6: Verify Apache ActiveMQ is starting correctly
-  1. Start ApacheMQ
-```
-  cd /<source_root>/apache-activemq-5.13.3/bin
-  ./activemq start
-```
-  2. The log file at /<source_root>/apache-activemq-5.13.3/data/activemq.log should have a line like below, confirming ApacheMQ has started successfully
-```
-  2016-03-09 14:54:14,859 | INFO  | Apache ActiveMQ 5.13.3 (localhost, ID:xxxxxxxx-46646-1457553254202-0:1) started | org.apache.activemq.broker.BrokerService | main
-```
-  3. Get more ApacheMQ status
-```
-  ./activemq bstat
-```
-  4. Start ApacheMQ
-```
-  Stop ApacheMQ
-```
+1.   Start ApacheMQ
+    ```
+    cd /<source_root>/apache-activemq-5.13.1/bin
+    ./activemq start
+    ```
+  
+1.   The log file at ` /<source_root>/data/activemq.log ` should have a line like below, confirming ApacheMQ has started successfully
+
+    ```
+    2016-03-09 14:54:14,859 | INFO  | Apache ActiveMQ 5.13.1 (localhost, ID:xxxxxxxx-46646-1457553254202-0:1) started | org.apache.activemq.broker.BrokerService | main
+    ```
+   
+1.   Get more ApacheMQ status
+
+    ```
+    ./activemq bstat
+    ```
+  
+1.   Stop ApacheMQ
+
+    ```
+    ./activemq stop
+    ```
