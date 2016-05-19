@@ -1,3 +1,7 @@
+[Apache ActiveMQ](http://activemq.apache.org/) is available on Ubuntu 16.04 . The below versions are available in respective Distributions at the time of this recipe Creation. To Build ActiveMQ version 5.13.3 please refer the below recipe.
+
+• Ubuntu 16.04 has `5.13.2`
+
 # **Building Apache ActiveMQ**
 [Apache ActiveMQ](http://activemq.apache.org/) is an open source message broker written in Java together with a full Java Message Service (JMS) client. The stable release of ActiveMQ 5.13.3 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1 and SLES 12.
 
@@ -66,14 +70,14 @@ mvn -Dactivemq.tests=smoke test
 ### Step 6: Verify Apache ActiveMQ is starting correctly
 1.   Start ApacheMQ
     ```
-    cd /<source_root>/apache-activemq-5.13.1/bin
+    cd /<source_root>/apache-activemq-5.13.3/bin
     ./activemq start
     ```
   
-1.   The log file at ` /<source_root>/data/activemq.log ` should have a line like below, confirming ApacheMQ has started successfully
+1.   The log file at ` /<source_root>/apache-activemq-5.13.3/data/activemq.log ` should have a line like below, confirming ApacheMQ has started successfully
 
     ```
-    2016-03-09 14:54:14,859 | INFO  | Apache ActiveMQ 5.13.1 (localhost, ID:xxxxxxxx-46646-1457553254202-0:1) started | org.apache.activemq.broker.BrokerService | main
+    2016-03-09 14:54:14,859 | INFO  | Apache ActiveMQ 5.13.3 (localhost, ID:xxxxxxxx-46646-1457553254202-0:1) started | org.apache.activemq.broker.BrokerService | main
     ```
    
 1.   Get more ApacheMQ status
