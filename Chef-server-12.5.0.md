@@ -21,15 +21,15 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     On RHEL 6.6 systems:
     ```shell
-    yum install git make gcc gcc-c++ bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel gcc make wget tar patch bzip2 java-1.7.1-ibm-devel which libxml2-devel curl rpm-build
+    yum install git gcc gcc-c++ bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel make wget tar patch bzip2 java-1.7.1-ibm-devel which libxml2-devel curl rpm-build
     ```
     On SLES 12 systems
     ```shell
-    zypper install git make gcc tar gcc-c++ patch readline-devel bzip2 tar java-1_7_1-ibm-devel which wget libxml2-devel curl timezone rpm-build libopenssl-devel bison flex libyaml-devel libffi48-devel zlib-devel ncurses-devel
+    zypper install git make gcc tar gcc-c++ patch readline-devel bzip2 java-1_7_1-ibm-devel which wget libxml2-devel curl timezone rpm-build libopenssl-devel bison flex libyaml-devel libffi48-devel zlib-devel ncurses-devel
     ```
     On SLES 11 systems
     ```shell
-    zypper install git make gcc47 tar gcc47-c++ bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel make wget tar autoconf patch bzip2 java-1_7_0-ibm libxml2-devel curl timezone
+    zypper install git make gcc47 tar gcc47-c++ bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel wget autoconf patch bzip2 java-1_7_0-ibm libxml2-devel curl timezone
     ```
    On Ubuntu 16.04
     ```shell
@@ -146,6 +146,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     git clone https://github.com/chef/omnibus
     cd omnibus
     git checkout v5.2.0
+	cd ..
     ```
     _**Note:** The `--depth 100` flag is used to reduce the amount downloaded, in the future this might mean that specific checkouts won't work (as the total number of commits has moved on), in that case either increase the value or omit the tag_  
 
@@ -207,7 +208,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
     Follow the steps mentioned below:_
     
-    Manually install gecode (for RHEL7/Ubuntu only):
+    _Manually install gecode (for RHEL7/Ubuntu only):_
     ```shell
     apt-get install libqtcore4  libqt4-dev qt4-qmake
     wget http://www.gecode.org/download/gecode-3.7.3.tar.gz /
@@ -221,10 +222,10 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     _iii) If you get the following error "An error occurred while installing rack (1.6.4), and Bundler cannot continue.
     Make sure that `gem install rack -v '1.6.4'` succeeds before bundling."._
 
-    Install the gem manually as mentioned below (for SLES11 only):
-    ```shell
-    gem install rack
-    ```
+    _Install the gem manually as mentioned below (for SLES11 only):_
+     ```shell
+     gem install rack
+     ```
 10. Update a number of different files
 
     1. Update omnibus.rb
@@ -246,7 +247,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         s3_secret_key  ENV['AWS_SECRET_ACCESS_KEY']
         s3_bucket      'opscode-omnibus-cache'
         ```
-        _**Note:** Uncomment (remove the `#`) from the `# use_git_caching false` line to disable git caching and set `false` for `use_s3_caching`._
+        _**Note:** set `false` for `use_s3_caching`._
     2. Update chef-server.rb
     
         ```shell
@@ -474,7 +475,7 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
         cd $SRCRT/chef-server/omnibus/
         vi files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb
         ```
-        Apache Solr is relies on a non-standard option `-Xloggc` which doesn't exist on IBM's JDK, however there is an equivalent `-Xverbosegclog` so we replace it as below:
+        Apache Solr relies on a non-standard option `-Xloggc` which doesn't exist on IBM's JDK, however there is an equivalent `-Xverbosegclog` so we replace it as below:
         ```ruby
         # Enable GC Logging (very useful for debugging issues)
         node.default['private_chef']['opscode-solr4']['command'] << " -Xverbosegclog:#{File.join(solr_log_dir, "gclog.log")} -verbose:gc -XX:+PrintHeapAtGC -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCApplicationConcurrentTime -XX:+PrintTenuringDistribution"
@@ -610,7 +611,7 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
         cd $SRCRT/chef-server/omnibus/
         cp ../../omnibus-software/config/software/chef.rb config/software/.
         ```
-        Just copy the file to the required folder.
+        Only copy the file to the required folder, No modifications needed.
 
     16. Update libffi.rb (SLES 64bit **only**)
 
@@ -658,7 +659,7 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
         {cf, ".*",
          {git, "https://github.com/project-fifo/cf", {tag, "0.1.2"}}},
         ```
-        _**Note:** Again we changed `branch` to be `tag` and `master` to be `v0.16.1` but we also added the `{cf,...` lines_
+        _**Note:** Again we changed `branch` to be `tag` and `master` to be `v0.16.1` and also added the `{cf,...` lines_
         ```shell
         vi ../src/oc_erchef/rebar.lock
         ```
@@ -723,7 +724,7 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
           build do
           env = with_standard_compiler_flags(with_embedded_path)
           env['CPPFLAGS'] << " -fwrapv "
-          command "cat relx.config | grep -v hipe > relx.config.mod", env: env
+          command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
         ```
 
         b.oc_erchef.rb 
@@ -759,31 +760,33 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
     bin/omnibus build chef-server
     ```
 
-    _**Note:**  If you get the following error "===> cc1plus: warnings being treated as errors
-c_src/double-conversion/utils.h: In function 'void double_conversion::CutToMaxSignificantDigits(double_conversion::Vector<const char>, int, char*, int*)':
-c_src/double-conversion/utils.h:195: error: assuming signed overflow does not occur when assuming that (X - c) >= X is always false"_
+    _**Note:**_  
 
-    Add the following statement to the config files of the failed modules (for e.g. oc_erchef, opscode_chef-mover etc.) and start the build process again and it should build the second time.
+    _i) Occasionally during the download phase there will be errors similar to `===> ...net_fetcher.rb:180:in 'each': comparison of NilClass with 861 failed (ArgumentError)...`, if you see these, start the build process again and it should download the second time._  
+
+    _ii) If you get the following error `===> cc1plus: warnings being treated as errors
+c_src/double-conversion/utils.h: In function 'void double_conversion::CutToMaxSignificantDigits(double_conversion::Vector<const char>, int, char*, int*)':
+c_src/double-conversion/utils.h:195: error: assuming signed overflow does not occur when assuming that (X - c) >= X is always false`, then_
+
+    _Add the following statement to the config files of the failed modules (for e.g. oc_bifrost, oc_erchef, opscode-chef-mover etc.) and start the build process again and it should build the second time._
     ```shell
     cd $SRCRT/chef-server/omnibus/config/software
     vi oc_erchef.rb
     ```
-    Add the below line to the file.
+    _Add the below line to the file._
     ```shell
     env['CPPFLAGS'] << " -fno-strict-overflow "
     ```
- 
-    _**Note:** Occasionally during the download phase there will be errors similar to `...net_fetcher.rb:180:in 'each': comparison of NilClass with 861 failed (ArgumentError)...`, if you see these, start the build process again and it should download the second time._  
 
-    _**Note:**  If you get the following error "===> /usr/local/lib/ruby/2.2.0/net/http.rb:923:in `connect': SSL_connect returned=1 errno=0 state=error: certificate verify failed (OpenSSL::SSL::SSLError)"_
+    _iii) If you get the following error `===> /usr/local/lib/ruby/2.2.0/net/http.rb:923:in `connect': SSL_connect returned=1 errno=0 state=error: certificate verify failed (OpenSSL::SSL::SSLError)`, then_
       
-      Download the following certificate and set environment variable:
+      _Download the following certificate, set environment variable and rerun the build:_
      ```shell
      wget http://curl.haxx.se/ca/cacert.pem --no-check-certificate
      export SSL_CERT_FILE=/root/src/cacert.pem
      ```
     
-    Once this completes your built RPM will be in the `pkg` subdirectory.  
+    **Once this completes your built RPM will be in the `pkg` subdirectory.**  
     
     If you wanted to clean your build process and start again you can do some of the following:
     ```shell
@@ -796,7 +799,7 @@ c_src/double-conversion/utils.h:195: error: assuming signed overflow does not oc
     rm -rf /var/cache/omnibus/cache/git_cache/
     ```
     Which will cause the build process to rebuild everything even if nothing has changed.
-11. **Optionally** Install and test the resulting RPM
+12. **Optionally** Install and test the resulting RPM
 
     First you will need to move the RPM to the destination machine - if you intend to install the RPM on the machine that also built it, please be aware that part of the build tree sits in the same location that it will install to and the results will be unpredictable
     ```shell
