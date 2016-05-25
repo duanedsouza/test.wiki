@@ -1,3 +1,9 @@
+<!---PACKAGE:Apache ActiveMQ--->
+<!---DISTRO:SLES 12:5.13.1--->
+<!---DISTRO:RHEL 7.1:5.13.1--->
+
+# Building Apache ActiveMQ
+
 [Apache ActiveMQ](http://activemq.apache.org/) is available on Ubuntu 16.04 . The below versions are available in respective Distributions at the time of this recipe Creation. To Build ActiveMQ version 5.13.3 please refer the below recipe.
 
 • Ubuntu 16.04 has `5.13.2`
@@ -23,13 +29,13 @@ _ii) A directory /<source_root>/ will be referred to in these instructions, this
 For RHEL 7.1
 
 ```
-sudo yum install git java-1.7.0-openjdk-devel.s390x tar
+sudo yum install git jjava-1.8.0-openjdk-devel.s390x tar
 ```
 
 For SLES 12
 
 ```
-sudo zypper install git java-1.7.0-openjdk tar
+sudo zypper install git java-1_8_0-openjdk-devel tar
 ```
 
 ### Step 2: Set environment variables and working directory
@@ -54,7 +60,7 @@ mvn clean install -Dmaven.test.skip=true
 ```
 
 ### Step 4: Retrieve Apache ActiveMQ from repository
-Maven install from Step 3 created a tar file in a local repository which is set to ˜/.m2 by default.
+Maven install from Step 3 created a tar file in a local repository which is set to ~/.m2 by default.
 ```
 cd /<source_root>/
 tar -xzf ~/.m2/repository/org/apache/activemq/apache-activemq/5.13.3/apache-activemq-5.13.3-bin.tar.gz
