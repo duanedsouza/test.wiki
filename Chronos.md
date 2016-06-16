@@ -50,13 +50,13 @@ sudo apt-get install wget tar git gcc g++ make openjdk-8-jdk
 ### Step 2: Set environment variables for MAVEN
 
 ```
-export MAVEN_HOME=<source_root>/apache-maven-3.3.9
+export MAVEN_HOME=/<source_root>/apache-maven-3.3.9
 ```
 
 ### Step 3: Build and install Node
 
 ```
-cd <source_root> 
+cd /<source_root>/
 git clone https://github.com/andrewlow/node.git
 cd node/
 ./configure
@@ -68,7 +68,7 @@ sudo make install
 To start ZooKeeper you need a configuration file. Here is a sample, create it in conf/zoo.cfg:
 
 ```
-cd <source_root>/zookeeper/
+cd /<source_root>/zookeeper/
 vi conf/zoo.cfg
 ```
 
@@ -88,7 +88,7 @@ Start ZooKeeper
 ```
 bin/zkServer.sh start
 ```
-The binary chronoswill be available at `/<source_root>/zookeeper/bin`
+The binary chronos will be available at `/<source_root>/zookeeper/bin`
 
 ### Step 5: Start mesos master and slave(s)
 ```
