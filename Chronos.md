@@ -1,4 +1,4 @@
-<!---PACKAGE:Apache ActiveMQ--->
+<!---PACKAGE:Chronos--->
 <!---DISTRO:SLES 12:2.4.0--->
 <!---DISTRO:RHEL 7.1:2.4.0--->
 <!---DISTRO:Ubuntu 16.04:2.4.0--->
@@ -92,7 +92,7 @@ Start ZooKeeper
 ```
 bin/zkServer.sh start
 ```
-The binary activemq will be available at `/<source_root>/zookeeper/bin`
+The binary chronoswill be available at `/<source_root>/zookeeper/bin`
 
 ### Step 5: Start mesos master and slave(s)
 ```
