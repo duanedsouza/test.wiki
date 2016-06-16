@@ -5,21 +5,21 @@
 
 # Building Chronos
 
-The below versions are available in respective Distributions at the time of this recipe Creation. To Build Chronos version 2.4.0 please refer the below recipe.
+To Build Chronos version 2.4.0 please refer the below recipe.
 
 # **Building Chronos**
 [Chronos](https://mesos.github.io/chronos/docs/) is a replacement for cron. It is a distributed and fault-tolerant scheduler that runs on top of Apache Mesos that can be used for job orchestration. The stable release of Chronos 2.4.0 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 and Ubuntu 16.04.
 
 ###Prerequisites: ###
-*    Maven v3.0.0 or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+*	**Maven v3.0.0** or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
 
     _**Note:**_ Maven location is required to build Chronos (see Step 2 below).
  
-*	 Apache Mesos 0.28.0 or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
+*	 **Apache Mesos** 0.28.0 or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
 
     _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
 	
-*	 Apache Zookeeper -- Instructions for building Zookeeper can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
+*	 **Apache Zookeeper** -- Instructions for building Zookeeper can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
 
     _**Note:**_ Zookeeper is required as a pre-requisite to run Chronos (see Step 4 below).
 
