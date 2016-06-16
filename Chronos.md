@@ -4,10 +4,6 @@
 <!---DISTRO:Ubuntu 16.04:2.4.0--->
 
 # Building Chronos
-
-To Build Chronos version 2.4.0 please refer the below recipe.
-
-# **Building Chronos**
 [Chronos](https://mesos.github.io/chronos/docs/) is a replacement for cron. It is a distributed and fault-tolerant scheduler that runs on top of Apache Mesos that can be used for job orchestration. The stable release of Chronos 2.4.0 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 and Ubuntu 16.04.
 
 ###Prerequisites: ###
@@ -23,7 +19,7 @@ To Build Chronos version 2.4.0 please refer the below recipe.
 
     _**Note:**_ Zookeeper is required as a pre-requisite to run Chronos (see Step 4 below).
 
-### **_General Notes:_**
+### *_General Notes:_*
 
 _i) When following the steps below please use a standard permission user unless otherwise specified._
 
