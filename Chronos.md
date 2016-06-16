@@ -1,0 +1,123 @@
+<!---PACKAGE:Chronos--->
+<!---DISTRO:SLES 12:2.4.0--->
+<!---DISTRO:RHEL 7.1:2.4.0--->
+<!---DISTRO:Ubuntu 16.04:2.4.0--->
+
+# Building Chronos
+
+The below versions are available in respective Distributions at the time of this recipe Creation. To Build Chronos version 2.4.0 please refer the below recipe.
+
+# **Building Chronos**
+[Chronos](https://mesos.github.io/chronos/docs/) is a replacement for cron. It is a distributed and fault-tolerant scheduler that runs on top of Apache Mesos that can be used for job orchestration. The stable release of Chronos 2.4.0 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 and Ubuntu 16.04.
+
+###Prerequisites: ###
+*    Maven v3.0.0 or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+
+    _**Note:**_ Maven location is required to build Chronos (see Step 2 below).
+ 
+*	 Apache Mesos 0.28.0 or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
+
+    _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
+	
+*	 Apache Zookeeper -- Instructions for building Zookeeper can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
+
+    _**Note:**_ Zookeeper is required as a pre-requisite to run Chronos (see Step 4 below).
+
+### **_General Notes:_**
+
+_i) When following the steps below please use a standard permission user unless otherwise specified._
+
+_ii) A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+
+## Building and Installing Chronos
+
+### Step 1: Install the Dependencies
+
+For RHEL 7.1
+
+```
+sudo yum install wget tar git gcc gcc-c++ make java-1.8.0-openjdk
+```
+
+For SLES 12
+
+```
+sudo zypper install wget tar git gcc gcc-c++ make java-1_8_0-openjdk
+```
+
+For Ubuntu 16.04
+
+```
+sudo apt-get install wget tar git gcc g++ make openjdk8-jdk
+```
+
+### Step 2: Set environment variables for MAVEN
+
+```
+export MAVEN_HOME=<source_root>/apache-maven-3.3.9
+```
+
+### Step 3: Build and install Node
+
+```
+cd <source_root> 
+git clone https://github.com/andrewlow/node.git
+cd node/
+./configure
+make 
+sudo make install
+```
+
+### Step 4: Start Zookeeper by doing the following:
+To start ZooKeeper you need a configuration file. Here is a sample, create it in conf/zoo.cfg:
+
+```
+cd <source_root>/zookeeper/
+vi conf/zoo.cfg
+```
+
+Add the below contents to the file:
+```
+ # The number of milliseconds of each tick
+ tickTime=2000
+ # the directory where the snapshot is stored.
+ # do not use /tmp for storage, /tmp here is just
+ # example sakes.
+ dataDir=/tmp/zookeeper
+ # the port at which the clients will connect
+ clientPort=2181
+```
+
+Start ZooKeeper
+```
+bin/zkServer.sh start
+```
+The binary activemq will be available at `/<source_root>/zookeeper/bin`
+
+### Step 5: Start mesos master and slave(s)
+```
+cd /<source_root>/mesos0.28.0/build
+# Start mesos master (Ensure work directory exists and has proper permissions).
+$ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos
+
+# Start mesos slave.
+$ ./bin/mesos-slave.sh --master=127.0.0.1:5050
+```
+
+### Step 6: Build Chronos
+```
+export MESOS_NATIVE_LIBRARY=/usr/local/lib/libmesos.so
+git clone https://github.com/mesos/chronos.git
+cd chronos
+mvn package
+bin/start-chronos.bash --http_port 4400
+```
+
+### Step 7: Go to Chronos UI (http://localhost:4400)
+```
+From the Chronos web interface, click New Job.
+
+Add the NAME "Test Chronos Sleep", COMMAND "sleep 10", your email for OWNER(S), and click Create.
+
+After the job is created, you can click on Force Run (the 'play' button) to run it. You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status “SUCCESS.”
+```
