@@ -27,7 +27,7 @@ The below versions are available in respective Distributions at the time of this
 
 _i) When following the steps below please use a standard permission user unless otherwise specified._
 
-_ii) A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+_ii) A directory '/<source_root>/' will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Building and Installing Chronos
 
