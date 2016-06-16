@@ -113,11 +113,21 @@ mvn package
 bin/start-chronos.bash --http_port 4400
 ```
 
-### Step 7: Go to Chronos UI (http://localhost:4400)
+### Step 7: Verify Chronos is running successfully 
 
-From the Chronos web interface, click New Job.
+Open the Chronos web interface(http://localhost:4400), 
 
-Add the NAME "Test Chronos Sleep", COMMAND "sleep 10", your email for OWNER(S), and click Create.
+1. Click New Job.
 
-After the job is created, you can click on Force Run (the 'play' button) to run it. You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status “SUCCESS.”
+2. Add the NAME "Test Chronos Sleep", COMMAND "sleep 10", your email for OWNER(S), and click Create.
 
+3. After the job is created, you can click on Force Run (the 'play' button) to run it. 
+
+You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status “SUCCESS.”
+
+
+## References:
+
+*	https://mesos.github.io/chronos/docs/getting-started.html  
+*	https://docs.mesosphere.com/1.7/usage/services/chronos/
+*	https://zookeeper.apache.org/doc/r3.5.1-alpha/zookeeperStarted.html  
