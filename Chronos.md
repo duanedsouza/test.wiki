@@ -48,7 +48,7 @@ sudo zypper install wget tar git gcc gcc-c++ make java-1_8_0-openjdk
 For Ubuntu 16.04
 
 ```
-sudo apt-get install wget tar git gcc g++ make openjdk8-jdk
+sudo apt-get install wget tar git gcc g++ make openjdk-8-jdk
 ```
 
 ### Step 2: Set environment variables for MAVEN
