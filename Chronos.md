@@ -15,7 +15,7 @@ To Build Chronos version 2.4.0 please refer the below recipe.
 
     _**Note:**_ Maven location is required to build Chronos (see Step 2 below).
  
-*	 **Apache Mesos** 0.28.0 or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
+*	 **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
 
     _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
 	
@@ -114,10 +114,10 @@ bin/start-chronos.bash --http_port 4400
 ```
 
 ### Step 7: Go to Chronos UI (http://localhost:4400)
-```
+
 From the Chronos web interface, click New Job.
 
 Add the NAME "Test Chronos Sleep", COMMAND "sleep 10", your email for OWNER(S), and click Create.
 
 After the job is created, you can click on Force Run (the 'play' button) to run it. You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status “SUCCESS.”
-```
+
