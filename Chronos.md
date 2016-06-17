@@ -103,6 +103,7 @@ $ ./bin/mesos-slave.sh --master=127.0.0.1:5050
 ### Step 6: Build Chronos
 ```
 export MESOS_NATIVE_LIBRARY=/usr/local/lib/libmesos.so
+cd /<source_root>/
 git clone https://github.com/mesos/chronos.git
 cd chronos
 mvn package
