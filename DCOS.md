@@ -231,5 +231,5 @@ Change to the appropriate golang image as shown below.
 
 ## Reference:
 
-[https://github.com/dcos/dcos/tree/master/packages)
+(https://github.com/dcos/dcos/tree/master/packages)
 
