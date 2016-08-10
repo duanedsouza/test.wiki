@@ -194,15 +194,16 @@ cd /<source_root>/dcos
 ```
 
 _**Note:**_ 
+
 1. If u get an error with luaJIT in the adminrouter package do the below:
 ```
 $vi /<source_root>/dcos/packages/adminrouter/build
 ```
-Add the below line 
+	Add the below line 
 ```
 --without-http_rewrite_module \
 ```
-Replace --with-luajit and /lib/*-linux-gnu/libpcre.so.3 with the below:
+	Replace '--with-luajit' and '/lib/*-linux-gnu/libpcre.so.3' with the below:
 ```
 --with-lua51
 /lib/s390x-linux-gnu/libpcre.so.3
