@@ -172,6 +172,7 @@ _**Note:**_
 If Test-case failures related to ssh are seen, do the following:
 
 Edit the sshd config file 
+
 In /etc/ssh/sshd_config  change the value of following 2 parameters:
 ```
 $vi /etc/ssh/sshd_config
