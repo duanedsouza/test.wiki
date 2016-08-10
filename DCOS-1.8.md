@@ -1,0 +1,162 @@
+
+# Building DC/OS
+DC/OS 1.8 branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
+
+##### General Notes:
+i) When following the steps below please use a standard permission user unless otherwise specified.
+
+ii) A directory  ```/<source_root>/ ``` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
+
+###Prerequisites: ###
+*	**git 1.8.5** or above -- Instructions for building git can be found [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+
+    _**Note:**_ git version 2.2.1 is preferred on RHEL 7.2.
+	
+ 
+*	 **Docker** -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+
+	
+*	 **Python 3.4** -- Instructions for building Python 3.4.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.4.3).
+
+    _**Note:**_ Python 3.4 and pip3 should be the default python/pip available.
+	
+	
+*	 **s390x/debian image** -- Create a container with the following s390x/debian image installed on it.
+
+    Install the following dependencies:
+	```
+	docker run --name debian -it s390x/debian /bin/bash
+	
+	apt-get install sudo libreadline-dev libncurses5-dev
+	apt-get remove openssl curl
+	```
+	
+	_**Note:**_ Remove any installed versions of curl and openssl as we will install both packages from source as the versions available in the repo are older than required for RHEL 7.2.
+	
+	* Install OpenSSL version 1.0.2g in ur s390x/debian image using following steps:
+	```
+	mkdir /<source_root>/
+	cd /<source_root>/
+	git clone https://github.com/openssl/openssl.git
+	cd openssl
+	git checkout OpenSSL_1_0_2g
+	./Configure
+	./config
+	make depend
+	make
+	make install
+	```
+	
+	* Build Curl from source
+	```
+	cd /<source_root>/
+	git clone https://github.com/curl/curl.git
+	cd curl
+	git checkout 7_42
+	export LD_LIBRARY_PATH="/<source_root>/openssl":$LD_LIBRARY_PATH 	// PATH where openssl lib files are stored.
+	./configure --with-ssl
+	make
+	make test
+	make install
+	curl --version
+	```
+	
+	_**Note:**_ After building curl and openssl from source verify the output of curl --version, it will show the openssl version linked with it, it should match with the currently built from source version.
+
+
+*	 **golang 1.5.2 image** or above -- Instructions for building golang image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+
+	To create an image of the golang container do the following for example:
+	```
+	docker commit <container-id> golang:1.6
+	```
+	
+	_**Note:**_ GOPATH variable needs to be set. Create a dockerfile and execute it to add GOPATH to the environment as shown below:
+
+	```
+	$vi Dockerfile
+	```
+	
+	Add the following:
+	```
+	FROM golang:1.6
+	ENV GOPATH /go
+	```
+	
+	Build the dockerfile
+	```
+	docker build -t golang:1.6 .
+	```
+
+
+### 1. Install dependencies
+SLES12(SP1):
+```
+sudo zypper install -y 
+```
+
+RHEL7:
+```
+sudo pip3 install tox
+```
+
+Ubuntu 16.04:
+```
+apt-get install -y 
+```
+
+### 2. EDIT THE FOLLOWING FILES TO REPLACE s390x/ubuntu WITH s390X/debian image.
+1.	dcos/pkgpanda/build/__init__.py
+2.	dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
+3.	dcos/pkgpanda/build/tests/resources/base/buildinfo.json
+4.	dcos/pkgpanda/build/tests/resources/single_source/buildinfo.json
+5.	dcos/pkgpanda/build/tests/resources/single_source_extra/buildinfo.json
+6.	dcos/pkgpanda/build/tests/resources/url_extract-tar/buildinfo.json
+7.	dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
+8.	dcos/pkgpanda/build/tests/test_build.py
+9.	dcos/pkgpanda/docker/dcos-builder/Dockerfile
+
+
+### 3. Configure, test, build and install DC/OS
+
+Get the source
+
+```
+cd /<source_root>/
+git clone https://github.com/dcos/dcos.git
+cd dcos/
+git checkout 1.8
+```
+
+Run local code quality tests
+```
+cd /<source_root>/dcos
+tox
+```
+
+_**Note:**_ If Test-case failures related to ssh are seen, do the following:
+	Edit the sshd config file 
+	In /etc/ssh/sshd_config  change the value of following 2 parameters:
+	```
+	$vi /etc/ssh/sshd_config
+	
+	PermitRootLogin without-password
+	PermitEmptyPasswords yes
+	```
+	
+	Restart the service
+	```
+	Service sshd restart
+	```
+	
+
+Build DC/OS
+```
+cd /<source_root>/dcos
+./build_local.sh
+```
+
+## Reference:
+
+[https://github.com/dcos/dcos/tree/master/packages)
+
