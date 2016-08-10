@@ -1,6 +1,6 @@
 
 # Building DC/OS
-DC/OS 1.8 branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
+DC/OS master branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
 
 ##### General Notes:
 i) When following the steps below please use a standard permission user unless otherwise specified.
@@ -123,13 +123,13 @@ apt-get install -y
 9.	/<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
 
 
-### 3. Modify the docs-builder dockerfile
+### 3. Modify the dcos-builder dockerfile
 
 ```
 $ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile 
 ```
 
-Modify the file with the following and add the below 2 environment variables:
+Modify the file with the following and also add the below 2 environment variables:
 ```
 FROM s390x/debian
 .
@@ -149,10 +149,10 @@ ENV SASL_PATH /usr/lib/s390x-linux-gnu/sasl2
 ENV LD_LIBRARY_PATH /<source_root>/openssl
 ```
 
-_**Note:**_ Also replace the linux-headers-3.19.* with linux-headers-3.16.0-4-all-s390x(available for s390x/debian)
+_**Note:**_ Also replace the linux-headers-3.19.* with linux-headers-3.16.0-4-all-s390x(available for s390x/debian). Not to forget commenting out curl and libcurl4-openssl-dev.
  
 
-### 4. Configure, test, build and install DC/OS
+### 4. Configure, test and build DC/OS
 
 Get the source
 
@@ -160,7 +160,6 @@ Get the source
 cd /<source_root>/
 git clone https://github.com/dcos/dcos.git
 cd dcos/
-git checkout 1.8
 ```
 
 Run local code quality tests
@@ -169,20 +168,22 @@ cd /<source_root>/dcos
 tox
 ```
 
-_**Note:**_ If Test-case failures related to ssh are seen, do the following:
-	Edit the sshd config file 
-	In /etc/ssh/sshd_config  change the value of following 2 parameters:
-	```
-	$vi /etc/ssh/sshd_config
+_**Note:**_ 
+If Test-case failures related to ssh are seen, do the following:
+
+Edit the sshd config file 
+In /etc/ssh/sshd_config  change the value of following 2 parameters:
+```
+$vi /etc/ssh/sshd_config
+
+PermitRootLogin without-password
+PermitEmptyPasswords yes
+```
 	
-	PermitRootLogin without-password
-	PermitEmptyPasswords yes
-	```
-	
-	Restart the service
-	```
-	Service sshd restart
-	```
+Restart the service
+```
+Service sshd restart
+```
 	
 
 Build DC/OS
@@ -227,3 +228,4 @@ Change to the appropriate golang image as shown below.
 ## Reference:
 
 [https://github.com/dcos/dcos/tree/master/packages)
+
