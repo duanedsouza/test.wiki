@@ -154,7 +154,7 @@ _**Note:**_ Also replace the linux-headers-3.19.* with linux-headers-3.16.0-4-al
 
 ### 4. Configure, test and build DC/OS
 
-Get the source
+* Get the source
 
 ```
 cd /<source_root>/
@@ -162,7 +162,7 @@ git clone https://github.com/dcos/dcos.git
 cd dcos/
 ```
 
-Run local code quality tests
+* Run local code quality tests
 ```
 cd /<source_root>/dcos
 tox
@@ -187,7 +187,7 @@ Service sshd restart
 ```
 	
 
-Build DC/OS
+* Build DC/OS
 ```
 cd /<source_root>/dcos
 ./build_local.sh
