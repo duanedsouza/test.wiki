@@ -105,7 +105,8 @@ Ubuntu 16.04:
 apt-get install -y 
 ```
 
-### 2. EDIT THE FOLLOWING FILES TO REPLACE s390x/ubuntu WITH s390X/debian image.
+### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image.
+
 1.	dcos/pkgpanda/build/__init__.py
 2.	dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
 3.	dcos/pkgpanda/build/tests/resources/base/buildinfo.json
@@ -117,7 +118,36 @@ apt-get install -y
 9.	dcos/pkgpanda/docker/dcos-builder/Dockerfile
 
 
-### 3. Configure, test, build and install DC/OS
+### 3. Modify the docs-builder dockerfile
+
+```
+$ vi pkgpanda/docker/dcos-builder/Dockerfile 
+```
+
+Modify the file with the following and add the below 2 environment variables:
+```
+FROM s390x/debian
+.
+.
+.
+
+#  libcurl4-openssl-dev \
+.
+#  curl \
+.
+linux-headers-3.16.0-4-all-s390x
+.
+gettext-base \
+unzip
+
+ENV SASL_PATH /usr/lib/s390x-linux-gnu/sasl2
+ENV LD_LIBRARY_PATH /<source_root>/openssl
+```
+
+_**Note:**_ Also replace the linux-headers-3.19.* with linux-headers-3.16.0-4-all-s390x(available for s390x/debian)
+ 
+
+### 4. Configure, test, build and install DC/OS
 
 Get the source
 
@@ -159,4 +189,3 @@ cd /<source_root>/dcos
 ## Reference:
 
 [https://github.com/dcos/dcos/tree/master/packages)
-
