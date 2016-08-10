@@ -66,6 +66,8 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 
 *	 **golang 1.5.2 image** or above -- Instructions for building golang image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
+	_**Note:**_ To fix the "dcos-oauth module failed to build with make" error for RHEL 7.2 we needed to install 'make' in the golang image as a dependency.
+
 	To create an image of the golang container do the following for example:
 	```
 	docker commit <container-id> golang:1.6
@@ -88,6 +90,9 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 	docker build -t golang:1.6 .
 	```
 
+	
+*	 **jplock/zookeeper image** -- Instructions for building zookeeper image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
+
 
 ### 1. Install dependencies
 SLES12(SP1):
@@ -107,21 +112,21 @@ apt-get install -y
 
 ### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image.
 
-1.	dcos/pkgpanda/build/__init__.py
-2.	dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
-3.	dcos/pkgpanda/build/tests/resources/base/buildinfo.json
-4.	dcos/pkgpanda/build/tests/resources/single_source/buildinfo.json
-5.	dcos/pkgpanda/build/tests/resources/single_source_extra/buildinfo.json
-6.	dcos/pkgpanda/build/tests/resources/url_extract-tar/buildinfo.json
-7.	dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
-8.	dcos/pkgpanda/build/tests/test_build.py
-9.	dcos/pkgpanda/docker/dcos-builder/Dockerfile
+1.	/<source_root>/dcos/pkgpanda/build/__init__.py
+2.	/<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
+3.	/<source_root>/dcos/pkgpanda/build/tests/resources/base/buildinfo.json
+4.	/<source_root>/dcos/pkgpanda/build/tests/resources/single_source/buildinfo.json
+5.	/<source_root>/dcos/pkgpanda/build/tests/resources/single_source_extra/buildinfo.json
+6.	/<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-tar/buildinfo.json
+7.	/<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
+8.	/<source_root>/dcos/pkgpanda/build/tests/test_build.py
+9.	/<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
 
 
 ### 3. Modify the docs-builder dockerfile
 
 ```
-$ vi pkgpanda/docker/dcos-builder/Dockerfile 
+$ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile 
 ```
 
 Modify the file with the following and add the below 2 environment variables:
@@ -184,6 +189,39 @@ Build DC/OS
 ```
 cd /<source_root>/dcos
 ./build_local.sh
+```
+
+_**Note:**_ 
+1. If u get an error with luaJIT in the adminrouter package do the below:
+```
+$vi /<source_root>/dcos/packages/adminrouter/build
+```
+Add the below line 
+```
+--without-http_rewrite_module \
+```
+Replace --with-luajit and /lib/*-linux-gnu/libpcre.so.3 with the below:
+```
+--with-lua51
+/lib/s390x-linux-gnu/libpcre.so.3
+```
+
+2. For dcos-oauth and mesos packages, the buildinfo.json file needs to refer to the gitlab link.
+
+3. For exec format error at package mesos-dns do the following:
+```
+$ vi /<source_root>/dcos/packages/mesos-dns/buildinfo.json
+```
+Change to the appropriate golang image as shown below.
+```
+  "docker": "golang:1.6",
+  "single_source" : {
+    "kind": "git",
+    "git": "https://github.com/mesosphere/mesos-dns.git",
+    "ref": "3d42620a12936fccf77435526f5aaee0fb409416",
+    "ref_origin": "master"
+  },
+  "username": "dcos_mesos_dns"
 ```
 
 ## Reference:
