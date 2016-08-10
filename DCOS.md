@@ -195,23 +195,25 @@ cd /<source_root>/dcos
 
 _**Note:**_ 
 
-1. If u get an error with luaJIT in the adminrouter package do the below:
+i) If u get an error with luaJIT in the adminrouter package do the below:
+
 ```
 $vi /<source_root>/dcos/packages/adminrouter/build
 ```
-	Add the below line 
+Add the below line 
 ```
 --without-http_rewrite_module \
 ```
-	Replace '--with-luajit' and '/lib/*-linux-gnu/libpcre.so.3' with the below:
+Replace '--with-luajit' and '/lib/*-linux-gnu/libpcre.so.3' with the below:
 ```
 --with-lua51
 /lib/s390x-linux-gnu/libpcre.so.3
 ```
 
-2. For dcos-oauth and mesos packages, the buildinfo.json file needs to refer to the gitlab link.
+ii) For dcos-oauth and mesos packages, the buildinfo.json file needs to refer to the gitlab link.
 
-3. For exec format error at package mesos-dns do the following:
+iii) For exec format error at package mesos-dns do the following:
+
 ```
 $ vi /<source_root>/dcos/packages/mesos-dns/buildinfo.json
 ```
