@@ -66,7 +66,7 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 
 *	 **golang 1.5.2 image** or above -- Instructions for building golang image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-	_**Note:**_ To fix the "dcos-oauth module failed to build with make" error for RHEL 7.2 we needed to install 'make' in the golang image as a dependency.
+	_**Note:**_ For RHEL 7.2 we need to install 'make', as well as install git 2.2.1 from source in the golang image as a dependency.
 
 	To create an image of the golang container do the following for example:
 	```
