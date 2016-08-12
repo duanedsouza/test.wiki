@@ -2,12 +2,12 @@
 # Building DC/OS
 DC/OS master branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
 
-##### General Notes:
+#### General Notes: ####
 i) When following the steps below please use a standard permission user unless otherwise specified.
 
 ii) A directory  ```/<source_root>/ ``` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-###Prerequisites: ###
+### Prerequisites: ###
 *	**git 1.8.5** or above -- Instructions for building git can be found [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
     _**Note:**_ git version 2.2.1 is preferred on RHEL 7.2.
