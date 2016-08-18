@@ -110,7 +110,7 @@ Ubuntu 16.04:
 apt-get install -y 
 ```
 
-### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image.
+### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image(For RHEL & SLES only).
 ```
  /<source_root>/dcos/pkgpanda/build/__init__.py
  /<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
@@ -121,6 +121,7 @@ apt-get install -y
  /<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
  /<source_root>/dcos/pkgpanda/build/tests/test_build.py
  /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
+ /<source_root>/dcos/gen/installer/bash/Dockerfile.in
 ```
 
 ### 3. Modify the dcos-builder dockerfile
