@@ -1,4 +1,3 @@
-
 # Building DC/OS
 DC/OS master branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
 
@@ -21,7 +20,7 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
     _**Note:**_ Python 3.4 and pip3 should be the default python/pip available.
 	
 	
-*	 **s390x/debian image** -- Create a container with the following s390x/debian image installed on it.
+*	 **s390x/debian image**(For RHEL & SLES only) -- Create a container with the following s390x/debian image installed on it.
 
     Install the following dependencies:
 	```
@@ -124,7 +123,8 @@ apt-get install -y
  /<source_root>/dcos/gen/installer/bash/Dockerfile.in
 ```
 
-### 3. Modify the dcos-builder dockerfile
+
+### 3. Modify the dcos-builder dockerfile(For RHEL & SLES only).
 
 ```
 $ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile 
