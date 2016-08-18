@@ -111,17 +111,17 @@ apt-get install -y
 ```
 
 ### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image.
-
-1.	/<source_root>/dcos/pkgpanda/build/__init__.py
-2.	/<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
-3.	/<source_root>/dcos/pkgpanda/build/tests/resources/base/buildinfo.json
-4.	/<source_root>/dcos/pkgpanda/build/tests/resources/single_source/buildinfo.json
-5.	/<source_root>/dcos/pkgpanda/build/tests/resources/single_source_extra/buildinfo.json
-6.	/<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-tar/buildinfo.json
-7.	/<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
-8.	/<source_root>/dcos/pkgpanda/build/tests/test_build.py
-9.	/<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
-
+```
+ /<source_root>/dcos/pkgpanda/build/__init__.py
+ /<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/resources/base/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/resources/single_source/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/resources/single_source_extra/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-tar/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
+ /<source_root>/dcos/pkgpanda/build/tests/test_build.py
+ /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
+```
 
 ### 3. Modify the dcos-builder dockerfile
 
