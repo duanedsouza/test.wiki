@@ -94,7 +94,7 @@ _**Note:**_ For Ubuntu 16.04 systems, if zookeeper is installed from the repo, t
 
 ### Step 5: Start mesos master and slave(s)
 ```
-cd /<source_root>/mesos0.28.0/build
+cd /<source_root>/mesos/build
 # Start mesos master (Ensure work directory exists and has proper permissions).
 $ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos
 
