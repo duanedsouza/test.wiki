@@ -88,7 +88,9 @@ Start ZooKeeper
 ```
 bin/zkServer.sh start
 ```
-The binary chronos will be available at `/<source_root>/zookeeper/bin`
+The binary will be available at `/<source_root>/zookeeper/bin`
+
+_**Note:**_ For Ubuntu 16.04 systems, if zookeeper is installed from the repo, the above steps need not be performed to start zookeeper. Just start zookeeper and verify the zoo.cfg file has the baove contents set.
 
 ### Step 5: Start mesos master and slave(s)
 ```
