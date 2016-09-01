@@ -11,7 +11,7 @@
 
     _**Note:**_ Maven location is required to build Chronos (see Step 2 below).
  
-*	 **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](http://mesos.apache.org/gettingstarted/).
+*	 **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
 
     _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
 	
