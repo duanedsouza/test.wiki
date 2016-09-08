@@ -26,7 +26,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 
 ## Building and Installing Chronos
 
-### Step 1: Install the Dependencies
+### 1. Install the Dependencies
 
 For RHEL 7.1
 
@@ -46,13 +46,13 @@ For Ubuntu 16.04
 sudo apt-get install wget tar git gcc g++ make openjdk-8-jdk
 ```
 
-### Step 2: Set environment variables for MAVEN
+### 2. Set environment variables for MAVEN
 
 ```
 export MAVEN_HOME=/<source_root>/apache-maven-3.3.9
 ```
 
-### Step 3: Build and install Node
+### 3. Build and install Node
 
 ```
 cd /<source_root>/
@@ -63,7 +63,7 @@ make
 sudo make install
 ```
 
-### Step 4: Start Zookeeper by doing the following:
+### 4. Start Zookeeper by doing the following:
 To start ZooKeeper you need a configuration file. Here is a sample, create it in conf/zoo.cfg:
 
 ```
@@ -91,7 +91,7 @@ The binary will be available at `/<source_root>/zookeeper/bin`
 
 _**Note:**_ For Ubuntu 16.04 systems, if zookeeper is installed from the repo, the above steps need not be performed to start zookeeper. Just start zookeeper as a service and verify that the zoo.cfg file has the above contents set by default, if not please add the above mentioned contents.
 
-### Step 5: Start mesos master and slave(s)
+### 5. Start mesos master and slave(s)
 ```
 cd /<source_root>/mesos/build
 # Start mesos master (Ensure work directory exists and has proper permissions).
@@ -101,7 +101,7 @@ $ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos
 $ ./bin/mesos-slave.sh --master=127.0.0.1:5050
 ```
 
-### Step 6: Build Chronos
+### 6. Build Chronos
 ```
 export MESOS_NATIVE_LIBRARY=/usr/local/lib/libmesos.so
 cd /<source_root>/
@@ -111,7 +111,7 @@ mvn package
 bin/start-chronos.bash --http_port 4400
 ```
 
-### Step 7: Verify Chronos is running successfully 
+### 7. Verify Chronos is running successfully 
 
 Open the Chronos web interface(http://localhost:4400), 
 
