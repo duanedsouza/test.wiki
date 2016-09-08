@@ -6,11 +6,12 @@
 # Building Chronos
 [Chronos](https://mesos.github.io/chronos/docs/) is a replacement for cron. It is a distributed and fault-tolerant scheduler that runs on top of Apache Mesos that can be used for job orchestration. The stable release of Chronos 2.4.0 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 and Ubuntu 16.04.
 
-###Prerequisites: ###
-*	**Maven v3.0.0** or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+#### General Notes: ####
+i) When following the steps below please use a standard permission user unless otherwise specified.
 
-    _**Note:**_ Maven location is required to build Chronos (see Step 2 below).
- 
+ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
+
+### Prerequisites: ###
 *	 **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
 
     _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
@@ -19,11 +20,9 @@
 
     _**Note:**_ Zookeeper is required as a pre-requisite to run Chronos (see Step 4 below).
 
-### *_General Notes:_*
+*	**Maven v3.0.0** or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
 
-_i) When following the steps below please use a standard permission user unless otherwise specified._
-
-_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+    _**Note:**_ Maven location is required to build Chronos (see Step 2 below). Maven may have been built while building mesos.
 
 ## Building and Installing Chronos
 
