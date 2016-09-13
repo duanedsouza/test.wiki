@@ -31,19 +31,19 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 For RHEL 7.1
 
 ```
-sudo yum install wget tar git gcc gcc-c++ make java-1.8.0-openjdk
+sudo yum install  -y wget tar git gcc gcc-c++ make java-1.8.0-openjdk
 ```
 
 For SLES 12
 
 ```
-sudo zypper install wget tar git gcc gcc-c++ make java-1_8_0-openjdk
+sudo zypper install -y wget tar git gcc gcc-c++ make java-1_8_0-openjdk
 ```
 
 For Ubuntu 16.04
 
 ```
-sudo apt-get install wget tar git gcc g++ make openjdk-8-jdk
+sudo apt-get install -y wget tar git gcc g++ make openjdk-8-jdk
 ```
 
 ### 2. Set environment variables for MAVEN
@@ -110,6 +110,20 @@ cd chronos
 mvn package
 bin/start-chronos.bash --http_port 4400
 ```
+
+_**Note:**_ For Rhel 7.2 and SLES 12, since we build zookeeper from source. We need to modify the start-chronos.bash script and comment out the part where it tries to start zookeeper as shown below:
+```
+# start zookeeper if we are inside docker container
+  if test -f /.dockerinit; then
+    echo "Starting Zookeeer.."
+#    service zookeeper start
+  fi
+  set -- java -Xmx"$heap" -Xms"$heap" -cp "${jar_files[0]}" \
+     org.apache.mesos.chronos.scheduler.Main \
+     "${flags[@]}"
+
+```
+
 
 ### 7. Verify Chronos is running successfully 
 
