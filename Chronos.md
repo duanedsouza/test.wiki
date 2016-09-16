@@ -91,13 +91,13 @@ The binary will be available at `/<source_root>/zookeeper/bin`
 
 _**Note:**_ For Ubuntu 16.04 systems, if zookeeper is installed from the repo, the above steps need not be performed to start zookeeper. Just start zookeeper as a service and verify that the zoo.cfg file has the above contents set by default, if not please add the above mentioned contents.
 
-### 5. Start mesos master and slave(s)
+### 5. Start Mesos master and slave(s)
 ```
 cd /<source_root>/mesos/build
-# Start mesos master (Ensure work directory exists and has proper permissions).
+# Start Mesos master (Ensure work directory exists and has proper permissions).
 $ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos
 
-# Start mesos slave.
+# Start Mesos slave.
 $ ./bin/mesos-slave.sh --master=127.0.0.1:5050
 ```
 
@@ -135,7 +135,7 @@ Open the Chronos web interface(http://localhost:4400),
 
 3. After the job is created, you can click on Force Run (the 'play' button) to run it. 
 
-You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status “SUCCESS.”
+You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status ԓUCCESS.ԍ
 
 
 ## References:
