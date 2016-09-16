@@ -12,17 +12,17 @@ i) When following the steps below please use a standard permission user unless o
 ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
 ### Prerequisites: ###
-*	 **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
+*     **Apache Mesos 0.28.0** or above -- Instructions for building Mesos can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
 
-    _**Note:**_ Mesos is required as a pre-requisite to run Chronos (see Step 5 below).
+    _**Note:**_ Mesos will be used in Step 5 below.
 	
-*	 **Apache Zookeeper** -- Instructions for building Zookeeper can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
+*     **Apache Zookeeper** -- Instructions for building Zookeeper can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
 
-    _**Note:**_ Zookeeper is required as a pre-requisite to run Chronos (see Step 4 below).
+    _**Note:**_ Zookeeper will be used in Step 4 below.
 
-*	**Maven v3.0.0** or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+*    **Maven v3.0.0** or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
 
-    _**Note:**_ Maven location is required to build Chronos (see Step 2 below). Maven may have been built while building mesos.
+    _**Note:**_ Maven will be used in Step 2 below. Maven may have been built while building mesos.
 
 ## Building and Installing Chronos
 
@@ -31,7 +31,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 For RHEL 7.1
 
 ```
-sudo yum install  -y wget tar git gcc gcc-c++ make java-1.8.0-openjdk
+sudo yum install -y wget tar git gcc gcc-c++ make java-1.8.0-openjdk
 ```
 
 For SLES 12
@@ -140,6 +140,7 @@ You should see it as a running task on your Mesos master and the Sandbox. Once i
 
 ## References:
 
-*	https://mesos.github.io/chronos/docs/getting-started.html  
-*	https://docs.mesosphere.com/1.7/usage/services/chronos/
-*	https://zookeeper.apache.org/doc/r3.5.1-alpha/zookeeperStarted.html  
+*    https://mesos.github.io/chronos/docs/getting-started.html  
+*    https://docs.mesosphere.com/1.7/usage/services/chronos/
+*    https://zookeeper.apache.org/doc/r3.5.1-alpha/zookeeperStarted.html  
+
