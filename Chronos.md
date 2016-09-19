@@ -135,7 +135,7 @@ Open the Chronos web interface(http://localhost:4400),
 
 3. After the job is created, you can click on Force Run (the 'play' button) to run it. 
 
-You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status ԓUCCESS.ԍ
+You should see it as a running task on your Mesos master and the Sandbox. Once it's finished running, you should see status SUCCESS.
 
 
 ## References:
