@@ -1,9 +1,9 @@
 <!---PACKAGE:Puppet--->
-<!---DISTRO:SLES 12.x:4.5.3--->
-<!---DISTRO:SLES 11-SP4:4.5.3--->
-<!---DISTRO:RHEL 7.x:4.5.3--->
-<!---DISTRO:RHEL 6.8:4.5.3--->
-<!---DISTRO:Ubuntu 16.x:4.5.3--->
+<!---DISTRO:SLES 12.x:4.8.1--->
+<!---DISTRO:SLES 11-SP4:4.8.1--->
+<!---DISTRO:RHEL 7.x:4.8.1--->
+<!---DISTRO:RHEL 6.8:4.8.1--->
+<!---DISTRO:Ubuntu 16.x:4.8.1--->
 
 # Building Puppet
 
@@ -13,7 +13,7 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 16.04 has `3.8.5`
  
 
-The instructions provided below specify the steps to build Puppet v4.5.3 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Puppet v4.8.1 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
