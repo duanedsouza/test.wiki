@@ -62,7 +62,10 @@ DC/OS master branch has been successfully built on Linux on z Systems. The follo
 	```
 
 	
-*	 **jplock/zookeeper image** -- Instructions for building zookeeper image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
+*	 **jplock/zookeeper image** -- Instructions for building zookeeper in a container can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper). Save the container as a docker image using the below:
+	```
+	docker commit <container-id> jplock/zookeeper
+	```
 
 
 *	 **alpine:3.4 image** -- Create a tag for the alpine image using the s390x/ubuntu image as shown below:
@@ -72,17 +75,18 @@ DC/OS master branch has been successfully built on Linux on z Systems. The follo
 
 
 ### 1. Install dependencies
-SLES12(SP1):
+
+RHEL 7.2
 ```
 sudo pip3 install tox
 ```
 
-RHEL7:
+SLES 12 SP1
 ```
 sudo pip3 install tox
 ```
 
-Ubuntu 16.04:
+Ubuntu 16.04
 ```
 sudo pip3 install tox
 ```
@@ -96,7 +100,7 @@ cd dcos/
 git checkout 1.8_s390x
 ```
 
-### 3. Edit the following files to replace ubuntu:14.04.4 with s390x/ubuntu image.
+### 3. Edit the following files to replace ubuntu:14.04.4 with s390x/ubuntu image
 ```
  /<source_root>/dcos/pkgpanda/build/__init__.py
  /<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
@@ -108,8 +112,9 @@ git checkout 1.8_s390x
  /<source_root>/dcos/pkgpanda/build/tests/test_build.py
  /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
  /<source_root>/dcos/pkgpanda/build/tests/resources/variant/ee.buildinfo.json
- 
-### 4. Edit the gen installer Dockerfile.
+```
+
+### 4. Edit the gen installer Dockerfile
 ```
 $ vi /<source_root>/dcos/gen/installer/bash/Dockerfile.in
 ```
@@ -128,8 +133,7 @@ RUN apt-get install -y curl ca-certificates git ssh tar xz-utils glibc-source zl
 VOLUME ["/genconf"]
 ``` 
  
-### 5. Modify the dcos-builder dockerfile(For RHEL & SLES only).
-
+### 5. Modify the dcos-builder dockerfile
 ```
 $ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile 
 ```
@@ -145,10 +149,10 @@ FROM s390x/ubuntu
 .
   curl \
 .
-linux-headers-4.4.0-57-generic
+  linux-headers-4.4.0-57-generic
 .
-gettext-base \
-unzip
+  gettext-base \
+  unzip
 RUN pip install awscli
 ```
 
@@ -157,7 +161,7 @@ _**Note:**_ Replace the linux-headers-3.19.* with linux-headers-4.4.0-57-generic
 
 ### 6. Configure, test and build DC/OS
 
-* Run local code quality tests
+6.1 Run local code quality tests
 ```
 cd /<source_root>/dcos
 tox
@@ -184,16 +188,15 @@ def test_version(monkeypatch):
 Replace version to '1.8' instead of '1.8-dev'
 	
 
-* Build DC/OS
+6.2 Build DC/OS
 ```
 cd /<source_root>/dcos
 ./build_local.sh
 ```
 
-_**Note:**_ 
+_**Notes:**_    
 
 * If you encounter a failure with the error 'cp: cannot stat '/lib/x86_64-linux-gnu/libpcre.so.3': No such file or directory' in the adminrouter package do the below:
-
 ```
 $vi /<source_root>/dcos/packages/adminrouter/build
 ```
@@ -207,23 +210,21 @@ cp /lib/s390x-linux-gnu/libpcre.so.3 "$PKG_PATH/lib/libpcre.so.3"
 ```
 
 * If you get an error in the ncurses module in file lib_gen.c as follows 'error: expected ')' before 'int''. Downgrade ncurses to version 5.7 in the buildinfo file as shown below:
-
 ```
 $vi /<source_root>/dcos/packages/ncurses/buildinfo.json
 ```
 Modify the below lines 
 ```
-	"url": "http://ftp.gnu.org/gnu/ncurses/ncurses-6.0.tar.gz",
+    "url": "http://ftp.gnu.org/gnu/ncurses/ncurses-6.0.tar.gz",
     "sha1": "acd606135a5124905da770803c05f1f20dd3b21c"
 ```
 Replace the url and sha1 with the below:
 ```
-	"url": "http://ftp.gnu.org/gnu/ncurses/ncurses-5.7.tar.gz",
+    "url": "http://ftp.gnu.org/gnu/ncurses/ncurses-5.7.tar.gz",
     "sha1": "acd606135a5124905da770803c05f1f20dd3b21c"
 ```
 
 * For 'auto_ptr deprecated error for boost in mesos-modules do the below:
-
 ```
 $ vi /<source_root>/dcos/packages/mesos/build
 ```
