@@ -1,5 +1,5 @@
 # Building DC/OS
-DC/OS master branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12(SP1) and Ubuntu 16.04.
+DC/OS master branch has been successfully built on Linux on z Systems. The following instructions can be used on RHEL 7.2, SLES 12 SP1 and Ubuntu 16.04.
 
 #### General Notes: ####
 i) When following the steps below please use a standard permission user unless otherwise specified.
