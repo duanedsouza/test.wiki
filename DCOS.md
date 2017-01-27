@@ -15,54 +15,25 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 *	 **Docker** -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
 
 	
-*	 **Python 3.4** -- Instructions for building Python 3.4.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.4.3).
-
-    _**Note:**_ Python 3.4 and pip3 should be the default python/pip available.
+*	 **Python 3.4** or above -- Instructions for building Python 3.4.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.4.3).
 	
 	
-*	 **s390x/debian image**(For RHEL & SLES only) -- Create a container with the following s390x/debian image installed on it.
+*	 **s390x/ubuntu image** -- Create a container with the following s390x/ubuntu image installed on it.
 
     Install the following dependencies:
 	```
-	docker run --name debian -it s390x/debian /bin/bash
-	
-	apt-get install sudo libreadline-dev libncurses5-dev
-	apt-get remove openssl curl
+	apt-get install -y wget tar xz-utils gcc make sudo patch tcl-tls libreadline-dev libssl-dev python-lzma libncurses5-dev libncurses5 ncurses-base
 	```
 	
-	_**Note:**_ Remove any installed versions of curl and openssl as we will install both packages from source as the versions available in the repo are older than required for RHEL 7.2.
+	**Python 3.4** or above -- Instructions for building Python 3.4.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.4.3).
 	
-	* Install OpenSSL version 1.0.2g in ur s390x/debian image using following steps:
+	_**Note:**_ Install Python 3.4+ in the s390x/ubuntu image before saving/commiting it. Verify pip and execute the below steps.
 	```
-	mkdir /<source_root>/
-	cd /<source_root>/
-	git clone https://github.com/openssl/openssl.git
-	cd openssl
-	git checkout OpenSSL_1_0_2g
-	./Configure
-	./config
-	make depend
-	make
-	make install
+	ln -s /usr/local/bin/pip3.4 /usr/local/bin/pip
+	pip --version
 	```
-	
-	* Build Curl from source
-	```
-	cd /<source_root>/
-	git clone https://github.com/curl/curl.git
-	cd curl
-	git checkout 7_42
-	export LD_LIBRARY_PATH="/<source_root>/openssl":$LD_LIBRARY_PATH 	// PATH where openssl lib files are stored.
-	./configure --with-ssl
-	make
-	make test
-	make install
-	curl --version
-	```
-	
-	_**Note:**_ After building curl and openssl from source verify the output of curl --version, it will show the openssl version linked with it, it should match with the currently built from source version.
 
-
+	
 *	 **golang 1.5.2 image** or above -- Instructions for building golang image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
 	_**Note:**_ For RHEL 7.2 we need to install 'make', as well as install git 2.2.1 from source in the golang image as a dependency.
@@ -81,6 +52,7 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 	Add the following:
 	```
 	FROM golang:1.6
+	RUN apt-get install -y git
 	ENV GOPATH /go
 	```
 	
@@ -93,10 +65,16 @@ ii) A directory  ```/<source_root>/ ``` will be referred to in these instruction
 *	 **jplock/zookeeper image** -- Instructions for building zookeeper image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper).
 
 
+*	 **alpine:3.4 image** -- Create a tag for the alpine image using the s390x/ubuntu image as shown below:
+	```
+	docker tag s390x/ubuntu alpine:3.4
+	```
+
+
 ### 1. Install dependencies
 SLES12(SP1):
 ```
-sudo zypper install -y 
+sudo pip3 install tox
 ```
 
 RHEL7:
@@ -106,10 +84,19 @@ sudo pip3 install tox
 
 Ubuntu 16.04:
 ```
-apt-get install -y 
+sudo pip3 install tox
 ```
 
-### 2. Edit the following files to replace s390x/ubuntu with s390X/debian image(For RHEL & SLES only).
+### 2. Get the source
+
+```
+cd /<source_root>/
+git clone https://github.com/linux-on-ibm-z/dcos.git
+cd dcos/
+git checkout 1.8_s390x
+```
+
+### 3. Edit the following files to replace ubuntu:14.04.4 with s390x/ubuntu image.
 ```
  /<source_root>/dcos/pkgpanda/build/__init__.py
  /<source_root>/dcos/pkgpanda/build/tests/resources-nonbootstrapable/single_source_corrupt/buildinfo.json
@@ -120,48 +107,55 @@ apt-get install -y
  /<source_root>/dcos/pkgpanda/build/tests/resources/url_extract-zip/buildinfo.json
  /<source_root>/dcos/pkgpanda/build/tests/test_build.py
  /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
- /<source_root>/dcos/gen/installer/bash/Dockerfile.in
+ /<source_root>/dcos/pkgpanda/build/tests/resources/variant/ee.buildinfo.json
+ 
+### 4. Edit the gen installer Dockerfile.
 ```
-
-
-### 3. Modify the dcos-builder dockerfile(For RHEL & SLES only).
+$ vi /<source_root>/dcos/gen/installer/bash/Dockerfile.in
+```
+Modify the below lines :
+```
+WORKDIR /
+RUN apk add --update curl ca-certificates git openssh tar xz zlib && rm -rf /var/cache/apk/*
+RUN curl -fLsS --retry 20 -Y 100000 -y 60 -o glibc-2.23-r3.apk https://github.com/sgerrand/alpine-pkg-glibc/releases/download/2.23-r3/glibc-2.23-r3.apk && apk --allow-untrusted add glibc-2.23-r3.apk && rm glibc-2.23-r3.apk && rm -rf /var/cache/apk/*
+VOLUME ["/genconf"]
+```
+Replace the RUN steps with the below:
+```
+WORKDIR /
+RUN apt-get update
+RUN apt-get install -y curl ca-certificates git ssh tar xz-utils glibc-source zlib1g-dev zlibc
+VOLUME ["/genconf"]
+``` 
+ 
+### 5. Modify the dcos-builder dockerfile(For RHEL & SLES only).
 
 ```
 $ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile 
 ```
 
-Modify the file with the following and also add the below 2 environment variables:
+Modify the file with the following:
 ```
-FROM s390x/debian
+FROM s390x/ubuntu
 .
 .
 .
 
-#  libcurl4-openssl-dev \
+  libcurl4-openssl-dev \
 .
-#  curl \
+  curl \
 .
-linux-headers-3.16.0-4-all-s390x
+linux-headers-4.4.0-57-generic
 .
 gettext-base \
 unzip
-
-ENV SASL_PATH /usr/lib/s390x-linux-gnu/sasl2
-ENV LD_LIBRARY_PATH /<source_root>/openssl
+RUN pip install awscli
 ```
 
-_**Note:**_ Also replace the linux-headers-3.19.* with linux-headers-3.16.0-4-all-s390x(available for s390x/debian). Not to forget commenting out curl and libcurl4-openssl-dev.
- 
+_**Note:**_ Replace the linux-headers-3.19.* with linux-headers-4.4.0-57-generic(available for s390x/ubuntu).
 
-### 4. Configure, test and build DC/OS
 
-* Get the source
-
-```
-cd /<source_root>/
-git clone https://github.com/dcos/dcos.git
-cd dcos/
-```
+### 6. Configure, test and build DC/OS
 
 * Run local code quality tests
 ```
@@ -170,22 +164,24 @@ tox
 ```
 
 _**Note:**_ 
-If Test-case failures related to ssh are seen, do the following:
+If Test-case failures related to test_version are seen, do the following:
 
-Edit the sshd config file 
+Edit the test_version test 
 
-In /etc/ssh/sshd_config  change the value of following 2 parameters:
+In dcos/pytest/test_installer_backend.py  change the value of following :
 ```
 $vi /etc/ssh/sshd_config
 
-PermitRootLogin without-password
-PermitEmptyPasswords yes
+def test_version(monkeypatch):
+	monkeypatch.setenv('BOOTSTRAP_VARIANT', 'some-variant')
+	version_data = subprocess.check_output(['dcos_installer', '--version']).decode()
+	assert json.loads(version_data) == {
+		'version': '1.8-dev',
+		'variant': 'some-variant'
+	}
 ```
 	
-Restart the service
-```
-Service sshd restart
-```
+Replace version to '1.8' instead of '1.8-dev'
 	
 
 * Build DC/OS
@@ -196,39 +192,68 @@ cd /<source_root>/dcos
 
 _**Note:**_ 
 
-i) If u get an error with luaJIT in the adminrouter package do the below:
+* If you encounter a failure with the error 'cp: cannot stat '/lib/x86_64-linux-gnu/libpcre.so.3': No such file or directory' in the adminrouter package do the below:
 
 ```
 $vi /<source_root>/dcos/packages/adminrouter/build
 ```
-Add the below line 
+Modify the below line 
 ```
---without-http_rewrite_module \
+cp /lib/x86_64-linux-gnu/libpcre.so.3 "$PKG_PATH/lib/libpcre.so.3"
 ```
-Replace '--with-luajit' and '/lib/*-linux-gnu/libpcre.so.3' with the below:
+Replace 'x86_64-linux-gnu/libpcre.so.3' with the below:
 ```
---with-lua51
-/lib/s390x-linux-gnu/libpcre.so.3
+cp /lib/s390x-linux-gnu/libpcre.so.3 "$PKG_PATH/lib/libpcre.so.3"
 ```
 
-ii) For dcos-oauth and mesos packages, the buildinfo.json file needs to refer to the gitlab link.
-
-iii) For exec format error at package mesos-dns do the following:
+* If you get an error in the ncurses module in file lib_gen.c as follows 'error: expected ')' before 'int''. Downgrade ncurses to version 5.7 in the buildinfo file as shown below:
 
 ```
-$ vi /<source_root>/dcos/packages/mesos-dns/buildinfo.json
+$vi /<source_root>/dcos/packages/ncurses/buildinfo.json
 ```
-Change to the appropriate golang image as shown below.
+Modify the below lines 
 ```
-  "docker": "golang:1.6",
-  "single_source" : {
-    "kind": "git",
-    "git": "https://github.com/mesosphere/mesos-dns.git",
-    "ref": "3d42620a12936fccf77435526f5aaee0fb409416",
-    "ref_origin": "master"
-  },
-  "username": "dcos_mesos_dns"
+	"url": "http://ftp.gnu.org/gnu/ncurses/ncurses-6.0.tar.gz",
+    "sha1": "acd606135a5124905da770803c05f1f20dd3b21c"
 ```
+Replace the url and sha1 with the below:
+```
+	"url": "http://ftp.gnu.org/gnu/ncurses/ncurses-5.7.tar.gz",
+    "sha1": "acd606135a5124905da770803c05f1f20dd3b21c"
+```
+
+* For 'auto_ptr deprecated error for boost in mesos-modules do the below:
+
+```
+$ vi /<source_root>/dcos/packages/mesos/build
+```
+Add to the configure step to build using --with-boost option as shown below:
+```
+LIBS="-lssl -lcrypto" LDFLAGS="-L/opt/mesosphere/active/openssl/lib" "/pkg/src/mesos/configure" \
+  --prefix="$PKG_PATH" --enable-optimize --disable-python \
+  --enable-libevent --enable-ssl \
+  --enable-install-module-dependencies \
+  --with-ssl=/opt/mesosphere/active/openssl \
+  --with-libevent=/opt/mesosphere/active/libevent \
+  --with-curl=/opt/mesosphere/active/curl \
+  --sbindir="$PKG_PATH/bin" \
+  --with-boost=/usr/include/boost
+```
+Also modify the dcos-builder dockerfile to install libboost-dev.
+```
+$ vi /<source_root>/dcos/pkgpanda/docker/dcos-builder/Dockerfile
+```
+Add to the dependency list libboost-dev as shown below:
+```
+RUN apt-get -qq update && apt-get -y install \
+  autoconf \
+  .
+  .
+  gettext-base \
+  unzip \
+  libboost-dev
+```
+
 
 ## Reference:
 
