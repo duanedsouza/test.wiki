@@ -36,26 +36,24 @@ DC/OS master branch has been successfully built on Linux on z Systems. The follo
 	
 *	 **golang 1.5.2 image** or above -- Instructions for building golang image can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-	_**Note:**_ For RHEL 7.2 we need to install 'make', as well as install git 2.2.1 from source in the golang image as a dependency.
-
+  _**Notes:**_ 
+ 
+1.	For RHEL 7.2 we need to install 'make', as well as install git 2.2.1 from source in the golang image as a dependency.
 	To create an image of the golang container do the following for example:
 	```
 	docker commit <container-id> golang:1.6
 	```
-	
-	_**Note:**_ GOPATH variable needs to be set. Create a dockerfile and execute it to add GOPATH to the environment as shown below:
 
+2.	GOPATH variable needs to be set. Create a dockerfile and execute it to add GOPATH to the environment as shown below:
 	```
 	$vi Dockerfile
 	```
-	
 	Add the following:
 	```
 	FROM golang:1.6
 	RUN apt-get install -y git
 	ENV GOPATH /go
 	```
-	
 	Build the dockerfile
 	```
 	docker build -t golang:1.6 .
@@ -161,7 +159,7 @@ _**Note:**_ Replace the linux-headers-3.19.* with linux-headers-4.4.0-57-generic
 
 ### 6. Configure, test and build DC/OS
 
-6.1 Run local code quality tests
+#### 6.1 Run local code quality tests ####
 ```
 cd /<source_root>/dcos
 tox
@@ -172,10 +170,11 @@ If Test-case failures related to test_version are seen, do the following:
 
 Edit the test_version test 
 
-In dcos/pytest/test_installer_backend.py  change the value of following :
+In /<source_root>/dcos/pytest/test_installer_backend.py change the value of following :
 ```
 $vi /etc/ssh/sshd_config
-
+```
+```
 def test_version(monkeypatch):
 	monkeypatch.setenv('BOOTSTRAP_VARIANT', 'some-variant')
 	version_data = subprocess.check_output(['dcos_installer', '--version']).decode()
@@ -184,16 +183,23 @@ def test_version(monkeypatch):
 		'variant': 'some-variant'
 	}
 ```
-	
 Replace version to '1.8' instead of '1.8-dev'
-	
+```
+def test_version(monkeypatch):
+	monkeypatch.setenv('BOOTSTRAP_VARIANT', 'some-variant')
+	version_data = subprocess.check_output(['dcos_installer', '--version']).decode()
+	assert json.loads(version_data) == {
+		'version': '1.8',
+		'variant': 'some-variant'
+	}
+```
 
-6.2 Build DC/OS
+
+#### 6.2 Build DC/OS ####
 ```
 cd /<source_root>/dcos
 ./build_local.sh
 ```
-
 _**Notes:**_    
 
 * If you encounter a failure with the error 'cp: cannot stat '/lib/x86_64-linux-gnu/libpcre.so.3': No such file or directory' in the adminrouter package do the below:
@@ -256,7 +262,7 @@ RUN apt-get -qq update && apt-get -y install \
 ```
 
 
-## Reference:
+## References:
+https://github.com/dcos/dcos/tree/master/packages
 
-(https://github.com/dcos/dcos/tree/master/packages)
-
+https://dcos.io/docs/1.8/administration/installing/custom/gui/
