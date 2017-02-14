@@ -60,9 +60,41 @@ DC/OS master branch has been successfully built on Linux on z Systems. The follo
 	```
 
 	
-*	 **jplock/zookeeper image** -- Instructions for building zookeeper in a container can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-ZooKeeper). Save the container as a docker image using the below:
+*	 **jplock/zookeeper image** -- Create a jplock/zookeeper image using the below dockerfile.
 	```
-	docker commit <container-id> jplock/zookeeper
+	$vi Dockerfile
+	```
+	
+	Add the below content to the dockerfile.
+	```
+	FROM s390x/ubuntu
+
+	ARG MIRROR=http://apache.mirrors.pair.com
+	ARG VERSION=3.4.8
+
+	LABEL name="zookeeper" version=$VERSION
+
+	RUN apt-get update
+	RUN apt-get upgrade
+	RUN apt-get install -y openjdk-8-jdk wget \
+    && wget -q -O - $MIRROR/zookeeper/zookeeper-$VERSION/zookeeper-$VERSION.tar.gz | tar -xzf - -C /opt \
+    && mv /opt/zookeeper-$VERSION /opt/zookeeper \
+    && cp /opt/zookeeper/conf/zoo_sample.cfg /opt/zookeeper/conf/zoo.cfg \
+    && mkdir -p /tmp/zookeeper
+
+	EXPOSE 2181 2888 3888
+
+	WORKDIR /opt/zookeeper
+
+	VOLUME ["/opt/zookeeper/conf", "/tmp/zookeeper"]
+
+	ENTRYPOINT ["/opt/zookeeper/bin/zkServer.sh"]
+	CMD ["start-foreground"]
+	```
+	
+	Build the dockerfile
+	```
+	docker build -t jplock/zookeeper .
 	```
 
 
@@ -71,22 +103,59 @@ DC/OS master branch has been successfully built on Linux on z Systems. The follo
 	docker tag s390x/ubuntu alpine:3.4
 	```
 
+*	 **node:4.4.4 image** -- Create a node image using the below dockerfile.
+
+	```
+	$vi Dockerfile
+	```
+	
+	Add the below content to the dockerfile.
+	```
+	# Base image
+	FROM s390x/ubuntu
+
+	# The author
+	MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+
+	RUN apt-get update && apt-get install -y git make gcc g++ python clang npm
+	#RUN git clone https://github.com/andrewlow/node.git
+	#RUN cd node/ && ./configure && make && make install
+
+	RUN apt-get update -y && apt-get install -y flex bison gperf ruby libssl-dev libicu-dev libpng12-dev libjpeg-dev git-core
+	RUN git clone git://github.com/ariya/phantomjs.git /phantomjs
+
+	WORKDIR /phantomjs
+	RUN git checkout 2.1.1 && python build.py && cp bin/phantomjs /usr/local/bin/
+
+	RUN apt-get install -y autoconf
+	RUN apt-get clean
+
+	RUN ln -s /usr/bin/nodejs /usr/bin/node
+
+	CMD ["node"]
+	# End of Dockerfile
+	```
+	
+	Build the dockerfile
+	```
+	docker build -t node:4.4.4 .
+	```
 
 ### 1. Install dependencies
 
 RHEL 7.2
 ```
-sudo pip3 install tox
+pip3 install tox
 ```
 
 SLES 12 SP1
 ```
-sudo pip3 install tox
+pip3 install tox docopt
 ```
 
 Ubuntu 16.04
 ```
-sudo pip3 install tox
+pip3 install tox
 ```
 
 ### 2. Get the source
@@ -262,7 +331,10 @@ RUN apt-get -qq update && apt-get -y install \
 ```
 
 
+### 7. Installing DC/OS
+Instructions for installing Dc/OS can be found [here](https://dcos.io/docs/1.8/administration/installing/custom/gui).
+
 ## References:
 https://github.com/dcos/dcos/tree/master/packages
 
-https://dcos.io/docs/1.8/administration/installing/custom/gui/
+https://dcos.io/docs/1.8/overview/
