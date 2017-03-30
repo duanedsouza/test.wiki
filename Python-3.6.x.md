@@ -13,7 +13,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing Python 3.x
+## Step 1: Building and installing Python 3.6.x
 #### 1.1) Install dependencies
 
 * RHEL (6.8)
@@ -80,7 +80,7 @@ cd /<source_root>/Python-3.6.0
 make test
 ```
 
-#### 2.2) Make verbose test suite (Optional)
+#### 2.2) Make verbose test suite
 ```bash
 cd /<source_root>/Python-3.6.0
 ./python Lib/test/regrtest.py -v test_<suite_name>
@@ -92,4 +92,4 @@ cd /<source_root>/Python-3.6.0
 ```
 
 ## References:
-[Release notes for Python 3.6.0](https://www.python.org/downloads/release/python-360/).
+[Release notes for Python 3.6.0](https://www.python.org/downloads/release/python-360/)
