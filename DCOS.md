@@ -452,9 +452,7 @@ git apply <path-to-patchfile>
 ``` 
  
 ### 5. Edit the gen dcos-installer-ui packages buildinfo file to use node:4.4.4 image
-```
-$ vi /<source_root>/dcos/packages/dcos-installer-ui/buildinfo.json
-```
+
 Create a patch file with the following content:
 ```
 diff --git a/packages/dcos-installer-ui/buildinfo.json b/packages/dcos-installer-ui/buildinfo.json
@@ -530,25 +528,35 @@ _**Note:**_ Replace the url as well as the sha1 in the above files, for the pack
 _**Note:**_ Replace the path/filenames with the appropriate name/path to the package, look for " /pkg/src/". For dvdcli and mesos-dns you will find x86_64 or amd64 appended to the filename, you could replace it with the appropriate name of the package hosted on the nginx server.
 
 #### 7.3 Modify the mesos buildinfo.json file to add the mesos tarfile that is hosted on nginx server
+
+Create a patch file with the following content:
 ```
-vi /<source_root>/dcos/packages/mesos/buildinfo.json
+diff --git a/packages/mesos/buildinfo.json b/packages/mesos/buildinfo.json
+index d449669..b3cb837 100644
+--- a/packages/mesos/buildinfo.json
++++ b/packages/mesos/buildinfo.json
+@@ -2,10 +2,9 @@
+   "requires": ["openssl", "libevent", "curl"],
+   "docker": "dcos-builder",
+   "single_source" : {
+-    "kind": "git",
+-    "git": "https://github.com/linux-on-ibm-z/mesos.git",
+-    "ref": "6921af97ff5173144025a142c65b9b834f05396d",
+-    "ref_origin" : "0.28.x"
++    "kind": "url_extract",
++    "url": "http://<ip-or-hostname-of-nginx-server>:<nginx-server-port>/mesos.tar.gz",
++    "sha1": ""
+   },
+   "environment": {
+     "JAVA_LIBRARY_PATH": "/opt/mesosphere/lib",
 ```
+_**Note:**_ In the above patch file replace ```<ip-or-hostname-of-nginx-server>:<nginx-server-port>``` with its corresponding values of the server where the mesos.tar.gz file is hosted.
+
+Run the patch file as shown below:
 ```
-	"single_source" : {
-		"kind": "git",
-		"git": "https://github.com/mesosphere/mesos",
-		"ref": "62458e19bd67b429674fc6692f66c41f8c65b123",
-		"ref_origin" : "dcos-mesos-tag-1.0.0-rc4"
-	},
-```
-Replace the above contents with those shown below:
-```
-	"single_source" : {
-		"kind": "url_extract",
-		"url": "http://<ip-or-hostname-of-nginx-server>:<nginx-server-port>/mesos.tar.gz",
-		"sha1": ""
-  },
-```
+cd /<source_root>/dcos
+git apply <path-to-patchfile>
+``` 
 _**Note:**_ Add the appropriate sha1 checksum of the mesos tar file hosted on nginx-server by running the command ```sha1sum <file-name>```.
 
 ### 8. Configure, test and build DC/OS
