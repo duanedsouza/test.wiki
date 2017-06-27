@@ -545,19 +545,20 @@ index d449669..b3cb837 100644
 -    "ref_origin" : "0.28.x"
 +    "kind": "url_extract",
 +    "url": "http://<ip-or-hostname-of-nginx-server>:<nginx-server-port>/mesos.tar.gz",
-+    "sha1": ""
++    "sha1": "<sha1-checksum>"
    },
    "environment": {
      "JAVA_LIBRARY_PATH": "/opt/mesosphere/lib",
 ```
-_**Note:**_ In the above patch file replace ```<ip-or-hostname-of-nginx-server>:<nginx-server-port>``` with its corresponding values of the server where the mesos.tar.gz file is hosted.
+_**Notes:**_ 
+* In the above patch file replace ```<ip-or-hostname-of-nginx-server>:<nginx-server-port>``` and ```<sha1-checksum>``` with its corresponding values of the server where the mesos.tar.gz file is hosted.
+* The sha1 checksum can be computed by running the command ```sha1sum <file-name>```.
 
 Run the patch file as shown below:
 ```
 cd /<source_root>/dcos
 git apply <path-to-patchfile>
 ``` 
-_**Note:**_ Add the appropriate sha1 checksum of the mesos tar file hosted on nginx-server by running the command ```sha1sum <file-name>```.
 
 ### 8. Configure, test and build DC/OS
 
@@ -691,10 +692,8 @@ git apply <path-to-patchfile>
 ```
 	
 * For auto_ptr deprecated error for boost in mesos-modules do the below:
-```
-$ vi /<source_root>/dcos/packages/mesos/build
-```
-Add to the configure step to build using --with-boost option, by ceating a patch file with the below:
+
+Add to the configure step to build using --with-boost option, by creating a patch file with the below:
 ```
 diff --git a/packages/mesos/build b/packages/mesos/build
 index d4098e6..48bc331 100755
@@ -745,7 +744,7 @@ git apply <path-to-patchfile>
 	_**Note:**_ The download link works on some platforms.
 
 ### 9. Installing DC/OS
-Instructions for installing DC/OS can be found [here](https://dcos.io/docs/1.8/administration/installing/custom/gui).
+Instructions for installing DC/OS via the UI can be found [here](https://dcos.io/docs/1.8/administration/installing/custom/gui).
 
 _**Notes:**_ 
 * Install gcc 5.4 on all cluster nodes as the following error is noticed in the mesos-master logs "/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found".
