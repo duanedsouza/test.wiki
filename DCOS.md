@@ -6,6 +6,13 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 
 * A directory  ```/<source_root>/ ``` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
+* A directory  ```/<nginx_server_repo>/ ``` will be referred to in these instructions, this is a directory path where the tarfiles for any packages built locally and need to be hosted will be copied and stored.
+
+* A variable-name ```<nginx_server_ip_hostname>``` to be replaced will be referred to in these instructions, this is the ip-address or hostname of the server where nginx is running on.
+
+* A variable-name ```<nginx_server_port>``` to be replaced will be referred to in these instructions, this is the port-number specified in ```/<nginx_server_repo>/nginx.conf``` of the server-port where nginx is listening. By default it is 8080.
+
+
 ### Prerequisites: ###
 *	**git 1.8.5** or above -- Instructions for building git from source can be found below:
 
@@ -157,30 +164,31 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	```
 
 *	**nginx 1.10.3** -- Build, install and configure nginx to host packages, like exhibitor(jna), mesos-dns, openresty, java and dvdcli, which will be built from source. Instructions for building Nginx 1.10.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-NGINX).
+	Also create the nginx.conf file in directory ```/<nginx_server_repo>/```
 
-    _**Note:**_ While following above instructions modify the file nginx.conf to update the 'server' config for 'root' to a directory path where the tarfiles for the hosted packages will be copied and stored.
+    _**Note:**_ While following above instructions modify the file ```/<nginx_server_repo>/nginx.conf``` to update the 'server' config for the nginx-server repo path and the port number it is listening on ```<nginx_server_port>``` and ```/<nginx_server_repo>/```.
 	```
 	server
     {
-     listen 8080;
-     root <directory-path>;
+     listen <nginx_server_port>;
+     root /<nginx_server_repo>/;
      location /
 	```
 
-*	**java 1.8 openjdk** -- Create a tarfile of java binaries built and add the tar.gz file to the directory where the nginx server is running. Instructions for building java OpenJDK8 can be found below:
+*	**java 1.8 openjdk** -- Create a tarfile of java binaries built and add the tar.gz file to ```/<nginx_server_repo>/```. Instructions for building java OpenJDK8 can be found below:
 	```
 	yum install mercurial libtool tar zip gcc-c++ wget make java-1.7.0-openjdk-devel unzip libXtst-devel libXt-devel libXrender-devel libXi-devel freetype-devel alsa-lib-devel cups-devel which hg libffi-devel
 	cd /<source_root>/
 	hg clone http://hg.openjdk.java.net/jdk8u/jdk8u60/
 	cd jdk8u60/
 	bash ./get_source.sh
-	bash ./configure --with-jvm-variants=zero
+	bash ./configure --with-jvm-variants=zeroo
 	make DEBUG_BINARIES=true all
 	```
 	
-	_**Note:**_  Copy the contents of ```build/linux-s390x-normal-zero-release/images/j2sdk-image/``` into a folder java and create a tar.gz file of the same to be copied to the directory where the nginx server is running.
+	_**Note:**_  Copy the contents of ```build/linux-s390x-normal-zero-release/images/j2sdk-image/``` into a folder java and create a tar.gz file of the same to be copied to ```/<nginx_server_repo>/```.
 	
-*	**jna 4.3.0** -- Build jna locally to generate jna.jar file to be copied to the directory where the nginx server is running. Instructions for building jna can be found below:
+*	**jna 4.3.0** -- Build jna locally to generate jna.jar file to be copied to ```/<nginx_server_repo>/```. Instructions for building jna can be found below:
 
 	```
 	yum install -y java-1.8.0-openjdk java-1.8.0-openjdk-devel tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit
@@ -196,9 +204,9 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	ant
 	```
 	
-	_**Note:**_ The jna.jar file will be in ```/<source_root>/jna/dist```. Copy the jar to the directory where the nginx server is running.
+	_**Note:**_ The jna.jar file will be in ```/<source_root>/jna/dist```. Copy the jar to ```/<nginx_server_repo>/```.
 
-*	**mesos-dns v0.5.3-rc1** -- Build mesos-dns locally to generate the binary to be copied to the directory where the nginx server is running. Instructions for building mesos-dns can be found [here](https://open.mesosphere.com/advanced-course/building-and-running-mesos-dns/).
+*	**mesos-dns v0.5.3-rc1** -- Build mesos-dns locally to generate the binary to be copied to ```/<nginx_server_repo>/```. Instructions for building mesos-dns can be found [here](https://open.mesosphere.com/advanced-course/building-and-running-mesos-dns/).
 
 	To build mesos-dns you need to install go. Instructions for building go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 	
@@ -217,9 +225,9 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	cp -r /<source_root>/LuaJIT/* /<source_root>/openresty-1.9.15.1/bundle/LuaJIT-2.1-20160517/
 	```
 
-	Create a tarfile of the openresty folder and copy the tar.gz file to the directory where the nginx server is running.
+	Create a tarfile of the openresty folder and copy the tar.gz file to ```/<nginx_server_repo>/```.
 
-*	**dvdcli v0.1.0-s390x** -- Create a tarfile of dvdcli by building it from source and add the tar.gz file to the directory where the nginx server is running. Instructions for building dvdcli can be found below:
+*	**dvdcli v0.1.0-s390x** -- Create a tarfile of dvdcli by building it from source and add the tar.gz file to ```/<nginx_server_repo>/```. Instructions for building dvdcli can be found below:
 
 	```
 	cd /<source_root>/
@@ -229,9 +237,9 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	make all
 	```
 	
-	_**Note:**_ The dvdcli binary can be found by checking the path mentioned in the console log by looking for the following ```The dvdcli binary is 8MB and located at:```. Create a tar.gz of the binary and copy it to the directory where the nginx server is running.
+	_**Note:**_ The dvdcli binary can be found by checking the path mentioned in the console log by looking for the following ```The dvdcli binary is 8MB and located at:```. Create a tar.gz of the binary and copy it to ```/<nginx_server_repo>/```.
 
-*	**mesosphere/mesos** -- Create a tarfile of mesos source code by downloading it locally and modifying the 3rdparty/leveldb-1.4.patch file. Copy the tar.gz file to the directory where the nginx server is running.
+*	**mesosphere/mesos** -- Create a tarfile of mesos source code by downloading it locally and modifying the 3rdparty/leveldb-1.4.patch file. Copy the tar.gz file to ```/<nginx_server_repo>/```.
 	Clone mesos from mesosphere/mesos and checkout to branch dcos-mesos-1.0.x-7b322c9 as shown below:
 	```
 	cd /<source-root>/
@@ -391,7 +399,7 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 		   std::string s;
 		   for (uint32_t i = 0; i < (32 * 32); i++) {
 	```
-	Commit the changes to the mesos git repo and create a tar.gz file of the same. Copy the tarfile to the folder hosted on the nginx-server.
+	Commit the changes to the mesos git repo and create a tar.gz file of the same. Copy the tarfile to ```/<nginx_server_repo>/```.
 
 ### 1. Install dependencies
 
@@ -507,9 +515,9 @@ cd /<source_root>/dcos
 git apply <path-to-patchfile>
 ``` 
 
-### 7. Modify the build and buildinfo files for the packages that are hosted on nginx server
+### 7. Modify the build and buildinfo files for the packages that are hosted on nginx server in ```/<nginx_server_repo>/```
 
-#### 7.1 Modify the below files to update the buildinfo.json files to include the updated url and sha1 of the packages hosted through nginx server
+#### 7.1 Modify the below files to update the buildinfo.json files to include the updated url and sha1 of the packages hosted through nginx server in ```/<nginx_server_repo>/```
 ```
 	/<source_root>/dcos/packages/dvdcli/buildinfo.json
 	/<source_root>/dcos/packages/mesos-dns/buildinfo.json
@@ -517,15 +525,15 @@ git apply <path-to-patchfile>
 	/<source_root>/dcos/packages/java/buildinfo.json
 	/<source_root>/dcos/packages/adminrouter/buildinfo.json 
 ```
-_**Note:**_ Replace the url as well as the sha1 in the above files, for the packages built and hosted. For jna refer to the exhibitor buildinfo.json file and for Openresty refer to the adminrouter's buildinfo.json file.
+_**Note:**_ Replace the url as well as the sha1 in the above files, for the packages built and stored in ```/<nginx_server_repo>/```. For jna refer to the exhibitor buildinfo.json file and for Openresty refer to the adminrouter's buildinfo.json file.
 
-#### 7.2 Modify the below files to update the 'build' files for the packages that are built from source and hosted on nginx server
+#### 7.2 Modify the below files to update the 'build' files for the packages that are built from source and hosted on nginx server in ```/<nginx_server_repo>/```
 ```
 	/<source_root>/dcos/packages/dvdcli/build
 	/<source_root>/dcos/packages/mesos-dns/build
 	/<source_root>/dcos/packages/exhibitor/build
 ```
-_**Note:**_ Replace the path/filenames with the appropriate name/path to the package, look for " /pkg/src/". For dvdcli and mesos-dns you will find x86_64 or amd64 appended to the filename, you could replace it with the appropriate name of the package hosted on the nginx server.
+_**Note:**_ Replace the file-path/file-names with the appropriate name/path to the package, look for " /pkg/src/". For dvdcli and mesos-dns you will find x86_64 or amd64 appended to the filename, you could replace it with the appropriate name of the package in ```/<nginx_server_repo>/```.
 
 #### 7.3 Modify the mesos buildinfo.json file to add the mesos tarfile that is hosted on nginx server
 
@@ -544,14 +552,14 @@ index d449669..b3cb837 100644
 -    "ref": "6921af97ff5173144025a142c65b9b834f05396d",
 -    "ref_origin" : "0.28.x"
 +    "kind": "url_extract",
-+    "url": "http://<ip-or-hostname-of-nginx-server>:<nginx-server-port>/mesos.tar.gz",
++    "url": "http://<nginx_server_ip_hostname>:<nginx_server_port>/mesos.tar.gz",
 +    "sha1": "<sha1-checksum>"
    },
    "environment": {
      "JAVA_LIBRARY_PATH": "/opt/mesosphere/lib",
 ```
 _**Notes:**_ 
-* In the above patch file replace ```<ip-or-hostname-of-nginx-server>:<nginx-server-port>``` and ```<sha1-checksum>``` with its corresponding values of the server where the mesos.tar.gz file is hosted.
+* In the above patch file replace ```<nginx_server_ip_hostname>:<nginx_server_port>``` and ```<sha1-checksum>``` with its corresponding values of the server where the mesos.tar.gz file is hosted.
 * The sha1 checksum can be computed by running the command ```sha1sum <file-name>```.
 
 Run the patch file as shown below:
