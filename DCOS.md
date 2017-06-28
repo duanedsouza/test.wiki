@@ -6,11 +6,11 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 
 * A directory  ```/<source_root>/ ``` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-* A directory  ```/<nginx_server_repo>/ ``` will be referred to in these instructions, this is a directory path where the tarfiles for any packages built locally and need to be hosted will be copied and stored.
+* A directory  ```/<nginx_server_repo>/ ``` will be referred to in these instructions, this is a directory path where the tarfiles for any packages built locally and need to be hosted will be copied and hosted using nginx.
 
-* A variable-name ```<nginx_server_ip_hostname>``` to be replaced will be referred to in these instructions, this is the ip-address or hostname of the server where nginx is running on.
+* A variable-name ```<nginx_server_ip_hostname>``` will be referred to in these instructions, this is the ip-address or hostname of the server where nginx is running on.
 
-* A variable-name ```<nginx_server_port>``` to be replaced will be referred to in these instructions, this is the port-number specified in ```/<nginx_server_repo>/nginx.conf``` of the server-port where nginx is listening. By default it is 8080.
+* A variable-name ```<nginx_server_port>``` will be referred to in these instructions, this is the port-number specified in ```/<nginx_server_repo>/nginx.conf``` of the server-port where nginx is listening. By default it is 8080.
 
 
 ### Prerequisites: ###
