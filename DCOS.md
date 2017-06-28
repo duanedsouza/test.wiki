@@ -12,6 +12,7 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 
 * A label ```<nginx_server_port>``` will be referred to in these instructions, this is the port-number specified in ```/<nginx_server_repo>/nginx.conf``` of the server-port where nginx is listening. By default it is 8080.
 
+* A label ```<sha1-checksum>``` will be referred to in these instructions, this is the sha1 checksum for the packages built from source and hosted o the nginx-server. To compute the sha1-sum of a file use the command ```sha1sum <file-name>```.
 
 ### Prerequisites: ###
 *	**git 1.8.5** or above -- Instructions for building git from source can be found below:
