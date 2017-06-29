@@ -56,7 +56,7 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	
 *	**python 3.4** or above -- Instructions for building Python 3.4.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.4.3).
 
-	_**Note:**_ Ensure that all python dependencies are installed, for example readline-devel, sqlite-devel, pyliblzma etc. These can be identified by looking at the log while running configure.
+	_**Note:**_ Ensure that all python dependencies are installed, for example readline-devel, sqlite-devel, pyliblzma etc. These can be identified by looking at the log while running configure or at the end of the make logs where it mentions "optional modules were not found".
 	
 	
 *	**s390x/ubuntu docker image** -- Create a container with the base image as s390x/ubuntu.
@@ -80,7 +80,7 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 
 	Create a Dockerfile and execute it to add GOPATH to the environment as shown below:
 
-	Add the following content to the Dockerfile:
+	Add the following content to the Dockerfile.
 	```
 	FROM s390x/ubuntu
 	RUN apt-get install -y git make golang
@@ -213,7 +213,7 @@ DCOS 1.8 branch has been successfully built on Linux on z Systems. The following
 	
 	_**Note:**_ The binary for mesos-dns will be generated in the mesos-dns source directory itself.
 
-*	**openresty 1.9.15.1** -- Download the openresty tarfile and extract the contents of it. Download Luajit v2.1 and replace the conetnts of LuaJIT-2.1-* folder in openresty's bundle folder with the same as shown below:
+*	**openresty 1.9.15.1** -- Download the openresty tarfile and extract the contents of it. Download Luajit v2.1 and replace the contents of LuaJIT-2.1-* folder in openresty's bundle folder with the same as shown below:
 	
 	```
 	cd /<source_root>/
@@ -726,7 +726,7 @@ git apply <path-to-patchfile>
 
 * For an error in the logrotate module, where it fails to download the logrotate-3.9.1.tar.gz file. Change the download url and sha1 in the buildinfo.json file as shown below:
 
-Replace the url and sha1 by ceating a patch file with the following:
+Replace the url and sha1 by creating a patch file with the following:
 ```
 diff --git a/packages/logrotate/buildinfo.json b/packages/logrotate/buildinfo.json
 index 10f955e..a034940 100644
